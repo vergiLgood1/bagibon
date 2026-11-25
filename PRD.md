@@ -279,7 +279,7 @@ interface SplitResult {
 
 The session state carries `receipt`, `participants`, and `assignments` together, so a split is always computed from one consistent snapshot (`sessionView`).
 
-**Persistence:** `localStorage` key `bagibon.session.v1` containing `{ receipt, participants, assignments, savedAt }`. TTL 24 h; schema-checked with Zod on read; invalid payloads dropped.
+**Persistence:** `localStorage` key `bagibon.session.v1` containing `{ receipt, participants, assignments, savedAt }`. TTL 24 h; schema-checked with Zod on read; invalid payloads dropped. The receipt image is never part of the payload, so a restored session has no thumbnail. Starting a new extraction or clearing the receipt removes the key.
 
 ### 4.3 API Contract
 
@@ -516,3 +516,4 @@ If `itemsTotal > 0`, `w(p) = base(p) / itemsTotal`; otherwise `w(p) = 1 / P`.
 - **Derived totals.** `subtotal` and `grandTotal` are helpers, not `Receipt` fields (§4.2), so header values cannot drift from edited rows.
 - **Extraction model.** `gemini-3.1-flash-lite` with `thinkingBudget: 0`, one retry (16 s, then 10 s). The provider rejects a 9 s deadline with `400 INVALID_ARGUMENT`.
 - **Multi-item participants order.** Largest-remainder leftovers go to participants in list order, so the split is deterministic for a given participant order.
+- **Session restore scope.** The stored payload holds the edited receipt, participants, and assignments, never the image. A `savedAt` up to one minute in the future is still accepted, because tab clocks disagree.

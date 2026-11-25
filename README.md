@@ -59,6 +59,7 @@ src/
     receipt.ts             receipt helpers and item edit rules
     participants.ts        participant creation, name rules, initials
     assignments.ts         immutable item-to-participant assignment edits
+    persistence.ts         versioned localStorage session, validated and TTL-checked
     session.ts             session reducer, view model, totals selectors
     split.ts               proportional split engine (integer rupiah, exact totals)
     summary.ts             recap model and WhatsApp text export
@@ -101,10 +102,19 @@ Rate limits: 20 requests/hour/IP, plus `GLOBAL_DAILY_EXTRACTION_CAP` (default 50
 
 - Receipt images are sent to the Gemini API and never stored or logged.
 - Participant names stay in the browser; they are never sent to the server.
+- The restored session holds the edited line items, participants, and assignments only. The receipt image is not part of it, so a restored tab shows no thumbnail.
 - No accounts, no database, no cookies.
+
+## Session restore
+
+State is saved to `localStorage` under `bagibon.session.v1` while a receipt is being edited, and restored on the next visit.
+
+- TTL is 24 hours; a payload stamped in the future within a minute is still accepted, because tab clocks disagree.
+- The payload is schema-checked with Zod, then checked for dangling references. Anything malformed, expired, or inconsistent is dropped silently.
+- Starting a new extraction or pressing *Unggah struk lain* clears the stored session, so a refresh mid-extraction never resurrects a receipt you already replaced.
 
 ## Status
 
-Done: domain layer, split engine, extract API, upload and compression, extraction error handling with manual fallback, receipt editor with live totals, sample receipts, participants, item assignment, proportional split wired into the UI, WhatsApp summary with clipboard export and manual-copy fallback.
+Done: domain layer, split engine, extract API, upload and compression, extraction error handling with manual fallback, receipt editor with live totals, sample receipts, participants, item assignment, proportional split wired into the UI, WhatsApp summary with clipboard export and manual-copy fallback, session restore from `localStorage`.
 
-Next: session restore from `localStorage` (versioned key, 24 h TTL), receipt thumbnail zoom, share-sheet target, `docs/EVALS.md` fixture run.
+Next: receipt thumbnail zoom, share-sheet target, `docs/EVALS.md` fixture run.

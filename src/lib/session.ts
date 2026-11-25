@@ -75,6 +75,7 @@ export type SessionStatus = SessionState["status"];
 export type SessionAction =
   | { type: "processing"; previewUrl: string }
   | { type: "extracted"; receipt: Receipt; warnings: ExtractionWarning[] }
+  | { type: "restore"; receipt: Receipt; participants: Participant[]; assignments: Assignments }
   | { type: "failed"; error: ExtractionFailure }
   | { type: "reset" }
   | { type: "updateItemName"; id: string; raw: string }
@@ -119,6 +120,18 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
         participants: [],
         assignments: {},
         warnings: action.warnings,
+        error: null,
+      };
+
+    // A restored session has no image: the receipt picture is never persisted.
+    case "restore":
+      return {
+        status: "ready",
+        previewUrl: null,
+        receipt: action.receipt,
+        participants: action.participants,
+        assignments: action.assignments,
+        warnings: [],
         error: null,
       };
 

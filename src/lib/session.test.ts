@@ -312,3 +312,32 @@ describe("sessionView", () => {
     expect(view.summary.unassignedNames).toEqual(["Nasi Goreng"]);
   });
 });
+
+describe("restore", () => {
+  it("replaces the session and keeps no preview image", () => {
+    const state = sessionReducer(ready(), {
+      type: "restore",
+      receipt: receipt(),
+      participants: [{ id: "p1", name: "Andi" }],
+      assignments: { i1: ["p1"] },
+    });
+    if (state.status !== "ready") throw new Error("expected a ready session");
+
+    expect(state.previewUrl).toBeNull();
+    expect(state.participants).toEqual([{ id: "p1", name: "Andi" }]);
+    expect(state.assignments).toEqual({ i1: ["p1"] });
+    expect(state.warnings).toEqual([]);
+    expect(sessionView(state)?.summary.canShare).toBe(true);
+  });
+
+  it("restores over an idle session too", () => {
+    const state = sessionReducer(initialSession, {
+      type: "restore",
+      receipt: receipt(),
+      participants: [],
+      assignments: {},
+    });
+
+    expect(state.status).toBe("ready");
+  });
+});

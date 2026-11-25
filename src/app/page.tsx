@@ -9,6 +9,11 @@ import { ReceiptUploader } from "@/components/receipt-uploader";
 import { SplitSummary } from "@/components/split-summary";
 import { ExtractApiError, extractReceipt } from "@/lib/api-client";
 import { compressImage, isAcceptedImageType } from "@/lib/compress-image";
+import {
+  clearStoredSession,
+  readStoredSession,
+  writeStoredSession,
+} from "@/lib/persistence";
 import { emptyReceipt, receiptFromExtraction } from "@/lib/receipt";
 import {
   initialSession,
@@ -23,8 +28,29 @@ export default function Home() {
   const abortRef = useRef<AbortController | null>(null);
   const lastImageRef = useRef<Blob | null>(null);
   const [hasLastImage, setHasLastImage] = useState(false);
+  /** Set once the stored session has been read, so we never write over it first. */
+  const restoredRef = useRef(false);
 
   const view = useMemo(() => sessionView(session), [session]);
+
+  useEffect(() => {
+    restoredRef.current = true;
+    const stored = readStoredSession(Date.now());
+    if (stored === null) return;
+
+    dispatch({
+      type: "restore",
+      receipt: stored.receipt,
+      participants: stored.participants,
+      assignments: stored.assignments,
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!restoredRef.current) return;
+    if (session.status !== "ready") return;
+    writeStoredSession(session, Date.now());
+  }, [session]);
 
   const setPreview = useCallback((blob: Blob | null) => {
     if (previewRef.current) URL.revokeObjectURL(previewRef.current);
@@ -52,6 +78,9 @@ export default function Home() {
 
         lastImageRef.current = compressed.blob;
         setHasLastImage(true);
+        // Drop the previous receipt: a refresh mid-extraction should not
+        // restore a bill the user has already replaced.
+        clearStoredSession();
         dispatch({
           type: "processing",
           previewUrl: setPreview(compressed.blob) ?? "",
@@ -110,6 +139,7 @@ export default function Home() {
     lastImageRef.current = null;
     setHasLastImage(false);
     setPreview(null);
+    clearStoredSession();
     dispatch({ type: "reset" });
   }, [setPreview]);
 
@@ -119,6 +149,7 @@ export default function Home() {
 
   const handleManual = useCallback(() => {
     abortRef.current?.abort();
+    clearStoredSession();
     dispatch({ type: "extracted", receipt: emptyReceipt(), warnings: [] });
   }, []);
 
