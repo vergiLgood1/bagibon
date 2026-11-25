@@ -2,10 +2,10 @@
 
 import { AlertTriangle, Loader2, PencilLine, RotateCcw, X } from "lucide-react";
 import { retryMessage } from "@/lib/messages";
-import type { ExtractionFailure } from "@/lib/session";
+import type { ExtractionFailure, SessionStatus } from "@/lib/session";
 
 interface ExtractionPanelProps {
-  status: "idle" | "processing" | "error";
+  status: SessionStatus;
   error: ExtractionFailure | null;
   canRetry: boolean;
   onRetry: () => void;

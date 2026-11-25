@@ -43,23 +43,30 @@ Open http://localhost:3000.
 src/
   app/
     api/extract/route.ts   POST /api/extract — validate image, call Gemini, return receipt JSON
-    page.tsx               upload → compress → extract → edit orchestration
+    page.tsx               upload → compress → extract → edit → assign → summary
   components/
     receipt-uploader.tsx   camera / gallery / sample receipt entry points
     extraction-panel.tsx   processing, cancel, error, retry, manual fallback
     receipt-editor.tsx     item rows, tax/service/discount, live totals
     money-input.tsx        numeric field that keeps raw text while typing
+    participants-panel.tsx add, rename, remove participants with item counts
+    assignment-board.tsx   per-item participant chips and select-all
+    split-summary.tsx      per-participant recap, copy to clipboard
   lib/
-    types.ts               domain types (Receipt, ReceiptItem, SplitResult)
+    types.ts               domain types (Receipt, Participant, SplitResult)
+    id.ts                  client id generation
     money.ts               rupiah parsing and formatting
     receipt.ts             receipt helpers and item edit rules
-    session.ts             session reducer and totals selectors
+    participants.ts        participant creation, name rules, initials
+    assignments.ts         immutable item-to-participant assignment edits
+    session.ts             session reducer, view model, totals selectors
     split.ts               proportional split engine (integer rupiah, exact totals)
+    summary.ts             recap model and WhatsApp text export
     extraction.ts          model prompt, JSON schema, output normalization
     api-client.ts          typed /api/extract client
     compress-image.ts      client-side downscale and re-encode
     rate-limit.ts          per-IP and global extraction caps
-    messages.ts            user-facing warning copy
+    messages.ts            user-facing copy
     *.test.ts              unit and property tests
 ```
 
@@ -69,10 +76,10 @@ Money is integer rupiah everywhere; no floating-point currency math.
 
 1. Each item is divided equally among its assignees. Leftover rupiah go to the earliest participants in list order.
 2. Tax and service charge are allocated by each participant's share of the item subtotal using largest-remainder rounding.
-3. The discount is allocated against pre-discount totals and capped so no total goes negative.
+3. The discount is allocated against pre-discount totals; a share that would exceed a participant's headroom is moved to participants who still have room, so the whole discount is always applied.
 4. Unassigned items form their own bucket, so `Σ participant totals + unassigned total = grand total` exactly, in every case.
 
-Property tests assert those invariants over 500 randomized bills.
+Property tests assert those invariants over 500 randomized bills. Sharing is blocked while any item is unassigned.
 
 ## API
 
@@ -98,6 +105,6 @@ Rate limits: 20 requests/hour/IP, plus `GLOBAL_DAILY_EXTRACTION_CAP` (default 50
 
 ## Status
 
-Done: domain layer, split engine, extract API, upload and compression, extraction error handling with manual fallback, receipt editor with live totals, sample receipts.
+Done: domain layer, split engine, extract API, upload and compression, extraction error handling with manual fallback, receipt editor with live totals, sample receipts, participants, item assignment, proportional split wired into the UI, WhatsApp summary with clipboard export and manual-copy fallback.
 
-Next: participant management and item assignment, summary with clipboard export, session restore from `localStorage`, split engine wired into the UI.
+Next: session restore from `localStorage` (versioned key, 24 h TTL), receipt thumbnail zoom, share-sheet target, `docs/EVALS.md` fixture run.

@@ -1,16 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { AssignmentBoard } from "@/components/assignment-board";
 import { ExtractionPanel } from "@/components/extraction-panel";
+import { ParticipantsPanel } from "@/components/participants-panel";
 import { ReceiptEditor } from "@/components/receipt-editor";
 import { ReceiptUploader } from "@/components/receipt-uploader";
+import { SplitSummary } from "@/components/split-summary";
 import { ExtractApiError, extractReceipt } from "@/lib/api-client";
 import { compressImage, isAcceptedImageType } from "@/lib/compress-image";
 import { emptyReceipt, receiptFromExtraction } from "@/lib/receipt";
 import {
   initialSession,
   sessionReducer,
-  sessionTotals,
+  sessionView,
   type ExtractionFailure,
 } from "@/lib/session";
 
@@ -20,6 +23,8 @@ export default function Home() {
   const abortRef = useRef<AbortController | null>(null);
   const lastImageRef = useRef<Blob | null>(null);
   const [hasLastImage, setHasLastImage] = useState(false);
+
+  const view = useMemo(() => sessionView(session), [session]);
 
   const setPreview = useCallback((blob: Blob | null) => {
     if (previewRef.current) URL.revokeObjectURL(previewRef.current);
@@ -132,7 +137,7 @@ export default function Home() {
         </p>
       </header>
 
-      {session.status === "ready" ? (
+      {session.status === "ready" && view ? (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
           <aside className="flex flex-col gap-3 lg:sticky lg:top-6 lg:self-start">
             {session.previewUrl ? (
@@ -152,18 +157,43 @@ export default function Home() {
             </button>
           </aside>
 
-          <ReceiptEditor
-            receipt={session.receipt}
-            warnings={session.warnings}
-            totals={sessionTotals(session)}
-            onItemName={(id, raw) => dispatch({ type: "updateItemName", id, raw })}
-            onItemNumber={(id, field, raw) =>
-              dispatch({ type: "updateItemNumber", id, field, raw })
-            }
-            onCost={(field, raw) => dispatch({ type: "updateCost", field, raw })}
-            onAddItem={() => dispatch({ type: "addItem" })}
-            onRemoveItem={(id) => dispatch({ type: "removeItem", id })}
-          />
+          <div className="flex flex-col gap-4">
+            <ReceiptEditor
+              receipt={session.receipt}
+              warnings={session.warnings}
+              totals={view.totals}
+              onItemName={(id, raw) => dispatch({ type: "updateItemName", id, raw })}
+              onItemNumber={(id, field, raw) =>
+                dispatch({ type: "updateItemNumber", id, field, raw })
+              }
+              onCost={(field, raw) => dispatch({ type: "updateCost", field, raw })}
+              onAddItem={() => dispatch({ type: "addItem" })}
+              onRemoveItem={(id) => dispatch({ type: "removeItem", id })}
+            />
+
+            <ParticipantsPanel
+              participants={session.participants}
+              assignments={session.assignments}
+              onAdd={(name) => dispatch({ type: "addParticipant", name })}
+              onRename={(id, raw) => dispatch({ type: "renameParticipant", id, raw })}
+              onRemove={(id) => dispatch({ type: "removeParticipant", id })}
+            />
+
+            <AssignmentBoard
+              items={session.receipt.items}
+              participants={session.participants}
+              assignments={session.assignments}
+              unassignedItemIds={view.split.unassignedItemIds}
+              onToggle={(itemId, participantId) =>
+                dispatch({ type: "toggleAssignment", itemId, participantId })
+              }
+              onSetAssignees={(itemId, participantIds) =>
+                dispatch({ type: "setItemAssignees", itemId, participantIds })
+              }
+            />
+
+            <SplitSummary summary={view.summary} />
+          </div>
         </div>
       ) : (
         <div className="flex flex-col gap-4">

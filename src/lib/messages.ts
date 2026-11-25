@@ -1,4 +1,5 @@
 import type { ExtractionWarning } from "./extraction";
+import { MAX_NAME_LENGTH, MAX_PARTICIPANTS, type NameProblem } from "./participants";
 
 export const WARNING_LABELS: Record<ExtractionWarning, string> = {
   item_sum_mismatch:
@@ -29,3 +30,10 @@ export function retryMessage(seconds: number): string {
   const minutes = Math.ceil(seconds / 60);
   return `Coba lagi dalam ${minutes} menit.`;
 }
+
+export const NAME_PROBLEM_MESSAGES: Record<NameProblem, string> = {
+  empty: "Nama tidak boleh kosong.",
+  too_long: `Nama maksimal ${MAX_NAME_LENGTH} karakter.`,
+  duplicate: "Nama ini sudah dipakai.",
+  limit: `Maksimal ${MAX_PARTICIPANTS} peserta.`,
+};

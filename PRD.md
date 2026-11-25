@@ -230,7 +230,7 @@ No database. No server-side session. No image persistence, including logs.
 type Rupiah = number; // integer, IDR, no decimals
 
 interface ReceiptItem {
-  id: string;          // client nanoid
+  id: string;          // client crypto.randomUUID
   name: string;
   qty: number;         // >= 1, integer
   unitPrice: Rupiah | null;
@@ -240,20 +240,23 @@ interface ReceiptItem {
 interface Receipt {
   merchant: string | null;
   items: ReceiptItem[];
-  subtotal: Rupiah;        // recomputed = Σ items.totalPrice
   tax: Rupiah;             // absolute amount, not rate
   serviceCharge: Rupiah;   // absolute amount
   discount: Rupiah;        // absolute amount, >= 0
-  grandTotal: Rupiah;      // recomputed = subtotal + tax + service - discount
   extractedGrandTotal: Rupiah | null; // as read from image, for mismatch warning
 }
 
+// Subtotal and grand total are derived, never stored: receiptSubtotal() and
+// receiptGrandTotal() recompute them, so the header can never drift from the rows.
+
 interface Participant {
   id: string;
-  name: string;
+  name: string;        // trimmed, collapsed, 1–40 chars, unique case-insensitively
 }
 
 type Assignments = Record<string /* itemId */, string[] /* participantId */>;
+
+type SplitWarningCode = "no_participants" | "unassigned_items" | "discount_exceeds_total";
 
 interface SplitResult {
   perParticipant: Array<{
@@ -266,9 +269,15 @@ interface SplitResult {
     items: Array<{ itemId: string; share: Rupiah }>;
   }>;
   unassignedItemIds: string[];
-  warnings: SplitWarning[];
+  unassignedTotal: Rupiah;   // items plus their tax/service/discount that nobody covers
+  itemsTotal: Rupiah;        // Σ item totals before tax/service/discount
+  appliedDiscount: Rupiah;
+  grandTotal: Rupiah;
+  warnings: SplitWarningCode[];
 }
 ```
+
+The session state carries `receipt`, `participants`, and `assignments` together, so a split is always computed from one consistent snapshot (`sessionView`).
 
 **Persistence:** `localStorage` key `bagibon.session.v1` containing `{ receipt, participants, assignments, savedAt }`. TTL 24 h; schema-checked with Zod on read; invalid payloads dropped.
 
@@ -500,3 +509,10 @@ If `itemsTotal > 0`, `w(p) = base(p) / itemsTotal`; otherwise `w(p) = 1 / P`.
 - Whether tax/service/discount rates should be editable as percentages in addition to absolute amounts (MVP: absolute only).
 - Whether partially assigning quantities (2 of 3 beers) is needed (MVP: whole-item assignment only).
 - Analytics provider final choice (Vercel Analytics vs none) — must stay cookieless and receipt-free.
+
+### 5.4 Resolved Decisions
+
+- **Discount allocation.** §4.5 step 4 clamps each participant's discount share to their pre-discount total, which alone leaves a too-large discount partly unallocated and breaks the SC-05 identity. The engine therefore clamps first, then redistributes the unallocated remainder onto participants who still have headroom. The whole discount is always applied, and `Σ participant totals + unassigned total = grand total` still holds.
+- **Derived totals.** `subtotal` and `grandTotal` are helpers, not `Receipt` fields (§4.2), so header values cannot drift from edited rows.
+- **Extraction model.** `gemini-3.1-flash-lite` with `thinkingBudget: 0`, one retry (16 s, then 10 s). The provider rejects a 9 s deadline with `400 INVALID_ARGUMENT`.
+- **Multi-item participants order.** Largest-remainder leftovers go to participants in list order, so the split is deterministic for a given participant order.

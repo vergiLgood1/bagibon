@@ -1,9 +1,6 @@
 import type { ExtractedReceipt } from "./extraction";
+import { createId } from "./id";
 import type { Receipt, ReceiptItem, Rupiah } from "./types";
-
-export function createId(): string {
-  return globalThis.crypto.randomUUID();
-}
 
 export function createItem(overrides: Partial<ReceiptItem> = {}): ReceiptItem {
   return {

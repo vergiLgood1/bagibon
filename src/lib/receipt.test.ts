@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   applyItemEdit,
-  createId,
   createItem,
   emptyReceipt,
   parseQuantity,
@@ -55,10 +54,6 @@ describe("parseQuantity", () => {
 });
 
 describe("receipt helpers", () => {
-  it("creates unique ids", () => {
-    expect(createId()).not.toBe(createId());
-  });
-
   it("builds a blank receipt with one row to type into", () => {
     const receipt = emptyReceipt();
 
