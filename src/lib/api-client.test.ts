@@ -56,7 +56,6 @@ describe("extractReceipt", () => {
 
     await expect(extractReceipt(image)).rejects.toMatchObject({
       code: "rate_limited",
-      message: "Terlalu banyak.",
       retryAfterSeconds: 90,
     });
   });

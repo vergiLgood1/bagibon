@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { ExtractionWarning } from "./extraction";
 import type { ExtractedReceipt } from "./extraction";
+import { errorMessage } from "./messages";
 
 const itemSchema = z.object({
   name: z.string(),
@@ -60,8 +61,8 @@ export async function extractReceipt(image: Blob, signal?: AbortSignal): Promise
   if (!response.ok) {
     const payload = await safeJson(response);
     const code = readString(payload, ["error", "code"]) ?? "unknown";
-    const message = readString(payload, ["error", "message"]) ?? "Terjadi kesalahan. Coba lagi.";
-    throw new ExtractApiError(code, message, readRetryAfter(response));
+    const serverMessage = readString(payload, ["error", "message"]) ?? "Terjadi kesalahan.";
+    throw new ExtractApiError(code, errorMessage(code, serverMessage), readRetryAfter(response));
   }
 
   const parsed = extractResponseSchema.safeParse(await safeJson(response));

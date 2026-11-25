@@ -7,6 +7,23 @@ export const WARNING_LABELS: Record<ExtractionWarning, string> = {
     "Total hasil hitung berbeda dengan total yang tercetak di struk. Periksa nominal pajak, layanan, atau diskon.",
 };
 
+const ERROR_MESSAGES: Record<string, string> = {
+  invalid_image: "Format gambar tidak didukung atau file rusak. Pakai JPG, PNG, atau WEBP.",
+  image_too_large: "Gambar terlalu besar. Coba foto ulang atau pilih file lain.",
+  not_a_receipt: "Struk tidak terbaca. Coba foto lain atau isi manual.",
+  rate_limited: "Terlalu banyak unggahan. Coba lagi nanti.",
+  ai_unavailable: "Layanan baca struk sedang gangguan. Coba lagi atau isi manual.",
+  ai_timeout: "Pembacaan struk terlalu lama. Coba lagi atau isi manual.",
+  network: "Tidak bisa menghubungi server. Periksa koneksi lalu coba lagi.",
+  unreadable_response: "Hasil bacaan tidak dikenali. Coba foto lain atau isi manual.",
+  unknown: "Terjadi kesalahan. Coba lagi atau isi manual.",
+};
+
+/** Indonesian copy keyed by API error code, so server messages stay technical. */
+export function errorMessage(code: string, fallback: string): string {
+  return ERROR_MESSAGES[code] ?? fallback;
+}
+
 export function retryMessage(seconds: number): string {
   if (seconds < 60) return `Coba lagi dalam ${seconds} detik.`;
   const minutes = Math.ceil(seconds / 60);

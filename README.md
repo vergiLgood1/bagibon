@@ -12,6 +12,8 @@ See [PRD.md](PRD.md) for the product spec and [docs/CLEAN_CODE.md](docs/CLEAN_CO
 - Zod for input/output validation
 - Vitest for unit and property tests
 
+`GEMINI_MODEL` selects the model (default `gemini-3.1-flash-lite`). Extraction runs at `thinkingBudget: 0` and retries once on a transient provider error, without switching providers.
+
 ## Setup
 
 ```bash
@@ -84,7 +86,7 @@ Property tests assert those invariants over 500 randomized bills.
 | 422    | `not_a_receipt`   | No readable receipt found      |
 | 429    | `rate_limited`    | Per-IP or global cap reached   |
 | 502    | `ai_unavailable`  | Provider failure or bad output |
-| 504    | `ai_timeout`      | Provider exceeded 20 s         |
+| 504    | `ai_timeout`      | Both provider attempts timed out |
 
 Rate limits: 20 requests/hour/IP, plus `GLOBAL_DAILY_EXTRACTION_CAP` (default 500/day). Counters are in-memory per instance; move them to KV before relying on them as a hard cost guard.
 
