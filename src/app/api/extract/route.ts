@@ -1,4 +1,3 @@
-import { GoogleGenAI } from "@google/genai";
 import {
   EXTRACTION_JSON_SCHEMA,
   EXTRACTION_PROMPT_VERSION,
@@ -7,6 +6,7 @@ import {
   normalizeExtraction,
 } from "@/lib/extraction";
 import { consume } from "@/lib/rate-limit";
+import { GoogleGenAI } from "@google/genai";
 
 export const maxDuration = 30;
 
@@ -15,7 +15,10 @@ const MAX_REQUEST_BYTES = 4 * 1024 * 1024;
 const AI_TIMEOUT_MS = 20_000;
 const IP_LIMIT = 20;
 const IP_WINDOW_MS = 60 * 60 * 1000;
-const GLOBAL_LIMIT = readPositiveInt(process.env.GLOBAL_DAILY_EXTRACTION_CAP, 500);
+const GLOBAL_LIMIT = readPositiveInt(
+  process.env.GLOBAL_DAILY_EXTRACTION_CAP,
+  500,
+);
 const GLOBAL_WINDOW_MS = 24 * 60 * 60 * 1000;
 const MODEL = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
 
@@ -36,9 +39,14 @@ export async function POST(request: Request): Promise<Response> {
 
   const global = consume("global", GLOBAL_LIMIT, GLOBAL_WINDOW_MS);
   if (!global.allowed) {
-    return fail(429, "rate_limited", "Receipt reading is at capacity. Try again later.", {
-      "Retry-After": String(global.retryAfterSeconds),
-    });
+    return fail(
+      429,
+      "rate_limited",
+      "Receipt reading is at capacity. Try again later.",
+      {
+        "Retry-After": String(global.retryAfterSeconds),
+      },
+    );
   }
 
   let form: FormData;
@@ -53,18 +61,30 @@ export async function POST(request: Request): Promise<Response> {
     return fail(400, "invalid_image", "Attach an image in the 'image' field.");
   }
   if (file.size > MAX_IMAGE_BYTES) {
-    return fail(413, "image_too_large", "Images must be 2 MB or smaller after compression.");
+    return fail(
+      413,
+      "image_too_large",
+      "Images must be 2 MB or smaller after compression.",
+    );
   }
 
   const bytes = new Uint8Array(await file.arrayBuffer());
   const mimeType = detectImageMimeType(bytes);
   if (!mimeType) {
-    return fail(400, "invalid_image", "Only JPEG, PNG, or WebP images are supported.");
+    return fail(
+      400,
+      "invalid_image",
+      "Only JPEG, PNG, or WebP images are supported.",
+    );
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return fail(502, "ai_unavailable", "Receipt reading is temporarily unavailable.");
+    return fail(
+      502,
+      "ai_unavailable",
+      "Receipt reading is temporarily unavailable.",
+    );
   }
 
   try {
@@ -75,7 +95,12 @@ export async function POST(request: Request): Promise<Response> {
         {
           role: "user",
           parts: [
-            { inlineData: { mimeType, data: Buffer.from(bytes).toString("base64") } },
+            {
+              inlineData: {
+                mimeType,
+                data: Buffer.from(bytes).toString("base64"),
+              },
+            },
             { text: EXTRACTION_SYSTEM_PROMPT },
           ],
         },
@@ -95,7 +120,11 @@ export async function POST(request: Request): Promise<Response> {
 
     const normalized = normalizeExtraction(parseModelJson(text));
     if (!normalized.isReceipt) {
-      return fail(422, "not_a_receipt", "We could not read a receipt in this image.");
+      return fail(
+        422,
+        "not_a_receipt",
+        "We could not read a receipt in this image.",
+      );
     }
 
     return Response.json({
@@ -109,12 +138,24 @@ export async function POST(request: Request): Promise<Response> {
     });
   } catch (error) {
     if (error instanceof ExtractionError || error instanceof SyntaxError) {
-      return fail(502, "ai_unavailable", "Receipt reading returned an unusable result.");
+      return fail(
+        502,
+        "ai_unavailable",
+        "Receipt reading returned an unusable result.",
+      );
     }
     if (isTimeout(error)) {
-      return fail(504, "ai_timeout", "Receipt reading took too long. Try again.");
+      return fail(
+        504,
+        "ai_timeout",
+        "Receipt reading took too long. Try again.",
+      );
     }
-    return fail(502, "ai_unavailable", "Receipt reading is temporarily unavailable.");
+    return fail(
+      502,
+      "ai_unavailable",
+      "Receipt reading is temporarily unavailable.",
+    );
   }
 }
 
@@ -134,7 +175,12 @@ function clientIp(request: Request): string {
 }
 
 function detectImageMimeType(bytes: Uint8Array): string | null {
-  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+  if (
+    bytes.length >= 3 &&
+    bytes[0] === 0xff &&
+    bytes[1] === 0xd8 &&
+    bytes[2] === 0xff
+  ) {
     return "image/jpeg";
   }
   if (
@@ -163,7 +209,10 @@ function detectImageMimeType(bytes: Uint8Array): string | null {
 }
 
 function parseModelJson(text: string): unknown {
-  const trimmed = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  const trimmed = text
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/, "");
   return JSON.parse(trimmed);
 }
 

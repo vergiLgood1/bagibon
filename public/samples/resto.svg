@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1000" viewBox="0 0 720 1000" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Courier New', monospace">
+  <rect width="720" height="1000" fill="#ffffff"/>
+  <rect x="24" y="24" width="672" height="952" fill="none" stroke="#e4e4e7" stroke-width="2"/>
+
+  <g fill="#18181b">
+    <text x="360" y="96" font-size="30" font-weight="700" text-anchor="middle" letter-spacing="2">WARUNG NUSANTARA</text>
+    <text x="360" y="132" font-size="19" text-anchor="middle" fill="#52525b">Jl. Melati No. 12, Bandung</text>
+    <text x="360" y="160" font-size="19" text-anchor="middle" fill="#52525b">Telp. 0812-3456-7890</text>
+    <text x="360" y="200" font-size="19" text-anchor="middle" fill="#71717a">No. INV-260815-042</text>
+    <text x="360" y="228" font-size="19" text-anchor="middle" fill="#71717a">15/08/2026 20:14</text>
+  </g>
+
+  <line x1="56" y1="256" x2="664" y2="256" stroke="#a1a1aa" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <g fill="#18181b" font-size="21">
+    <text x="56" y="300">Nasi Goreng Spesial</text>
+    <text x="664" y="300" text-anchor="end">45.000</text>
+
+    <text x="56" y="344">Mie Goreng Jawa</text>
+    <text x="664" y="344" text-anchor="end">40.000</text>
+
+    <text x="56" y="388">Ayam Bakar Taliwang</text>
+    <text x="664" y="388" text-anchor="end">65.000</text>
+
+    <text x="56" y="432">Es Teh Manis</text>
+    <text x="380" y="432" fill="#71717a">2 x 8.000</text>
+    <text x="664" y="432" text-anchor="end">16.000</text>
+
+    <text x="56" y="476">Kerupuk Udang</text>
+    <text x="664" y="476" text-anchor="end">5.000</text>
+
+    <text x="56" y="520">Air Mineral</text>
+    <text x="664" y="520" text-anchor="end">5.000</text>
+  </g>
+
+  <line x1="56" y1="552" x2="664" y2="552" stroke="#a1a1aa" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <g fill="#18181b" font-size="21">
+    <text x="56" y="596">Subtotal</text>
+    <text x="664" y="596" text-anchor="end">176.000</text>
+
+    <text x="56" y="636">PB1 10%</text>
+    <text x="664" y="636" text-anchor="end">17.600</text>
+
+    <text x="56" y="676">Service 5%</text>
+    <text x="664" y="676" text-anchor="end">8.800</text>
+  </g>
+
+  <line x1="56" y1="708" x2="664" y2="708" stroke="#18181b" stroke-width="3"/>
+
+  <g fill="#18181b">
+    <text x="56" y="760" font-size="26" font-weight="700">TOTAL</text>
+    <text x="664" y="760" font-size="26" font-weight="700" text-anchor="end">202.400</text>
+  </g>
+
+  <line x1="56" y1="792" x2="664" y2="792" stroke="#a1a1aa" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <g fill="#18181b" font-size="21">
+    <text x="56" y="836">Tunai</text>
+    <text x="664" y="836" text-anchor="end">250.000</text>
+
+    <text x="56" y="876">Kembali</text>
+    <text x="664" y="876" text-anchor="end">47.600</text>
+  </g>
+
+  <text x="360" y="930" font-size="19" text-anchor="middle" fill="#52525b">Terima kasih, selamat menikmati</text>
+  <text x="360" y="958" font-size="17" text-anchor="middle" fill="#a1a1aa">Struk contoh untuk demo bagibon</text>
+</svg>

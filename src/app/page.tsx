@@ -1,13 +1,201 @@
+"use client";
+
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { ExtractionPanel } from "@/components/extraction-panel";
+import { ReceiptEditor } from "@/components/receipt-editor";
+import { ReceiptUploader } from "@/components/receipt-uploader";
+import { ExtractApiError, extractReceipt } from "@/lib/api-client";
+import { compressImage, isAcceptedImageType } from "@/lib/compress-image";
+import { emptyReceipt, receiptFromExtraction } from "@/lib/receipt";
+import {
+  initialSession,
+  sessionReducer,
+  sessionTotals,
+  type ExtractionFailure,
+} from "@/lib/session";
+
 export default function Home() {
+  const [session, dispatch] = useReducer(sessionReducer, initialSession);
+  const previewRef = useRef<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const lastImageRef = useRef<Blob | null>(null);
+  const [hasLastImage, setHasLastImage] = useState(false);
+
+  const setPreview = useCallback((blob: Blob | null) => {
+    if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+    previewRef.current = blob ? URL.createObjectURL(blob) : null;
+    return previewRef.current;
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+      abortRef.current?.abort();
+    },
+    [],
+  );
+
+  const process = useCallback(
+    async (image: Blob) => {
+      abortRef.current?.abort();
+      const controller = new AbortController();
+      abortRef.current = controller;
+
+      try {
+        const compressed = await compressImage(image);
+        if (controller.signal.aborted) return;
+
+        lastImageRef.current = compressed.blob;
+        setHasLastImage(true);
+        dispatch({
+          type: "processing",
+          previewUrl: setPreview(compressed.blob) ?? "",
+        });
+
+        const { receipt, warnings } = await extractReceipt(compressed.blob, controller.signal);
+        if (controller.signal.aborted) return;
+
+        dispatch({ type: "extracted", receipt: receiptFromExtraction(receipt), warnings });
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        dispatch({ type: "failed", error: toFailure(error) });
+      }
+    },
+    [setPreview],
+  );
+
+  const handleFile = useCallback(
+    (file: File) => {
+      if (!isAcceptedImageType(file.type)) {
+        dispatch({
+          type: "failed",
+          error: {
+            code: "unsupported_type",
+            message: "Format gambar tidak didukung. Pakai JPG, PNG, atau WEBP.",
+          },
+        });
+        return;
+      }
+      void process(file);
+    },
+    [process],
+  );
+
+  const handleSample = useCallback(
+    async (url: string) => {
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("sample_unavailable");
+        await process(await response.blob());
+      } catch {
+        dispatch({
+          type: "failed",
+          error: {
+            code: "network",
+            message: "Struk contoh tidak bisa dimuat. Unggah foto struk sendiri.",
+          },
+        });
+      }
+    },
+    [process],
+  );
+
+  const handleReset = useCallback(() => {
+    abortRef.current?.abort();
+    lastImageRef.current = null;
+    setHasLastImage(false);
+    setPreview(null);
+    dispatch({ type: "reset" });
+  }, [setPreview]);
+
+  const handleRetry = useCallback(() => {
+    if (lastImageRef.current) void process(lastImageRef.current);
+  }, [process]);
+
+  const handleManual = useCallback(() => {
+    abortRef.current?.abort();
+    dispatch({ type: "extracted", receipt: emptyReceipt(), warnings: [] });
+  }, []);
+
+  const busy = session.status === "processing";
+
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-16 text-center">
-      <p className="text-sm font-medium uppercase tracking-[0.2em] text-zinc-500">bagibon</p>
-      <h1 className="max-w-xl text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl dark:text-zinc-50">
-        Split the bill in seconds.
-      </h1>
-      <p className="max-w-md text-base leading-7 text-zinc-600 dark:text-zinc-400">
-        Photograph a receipt, correct what the AI misread, and share a fair split on WhatsApp.
-      </p>
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
+      <header>
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">bagibon</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50">
+          Bagi bon, bukan pertemanan.
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+          Foto struk, koreksi hasil bacaan AI, lalu bagi pajak dan biaya layanan secara adil.
+          Tanpa akun dan tanpa menyimpan gambar.
+        </p>
+      </header>
+
+      {session.status === "ready" ? (
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <aside className="flex flex-col gap-3 lg:sticky lg:top-6 lg:self-start">
+            {session.previewUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={session.previewUrl}
+                alt="Pratinjau struk yang diunggah"
+                className="w-full rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800"
+              />
+            ) : null}
+            <button
+              type="button"
+              onClick={handleReset}
+              className="rounded-lg border border-zinc-300 px-4 py-2.5 text-sm font-medium text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-900"
+            >
+              Unggah struk lain
+            </button>
+          </aside>
+
+          <ReceiptEditor
+            receipt={session.receipt}
+            warnings={session.warnings}
+            totals={sessionTotals(session)}
+            onItemName={(id, raw) => dispatch({ type: "updateItemName", id, raw })}
+            onItemNumber={(id, field, raw) =>
+              dispatch({ type: "updateItemNumber", id, field, raw })
+            }
+            onCost={(field, raw) => dispatch({ type: "updateCost", field, raw })}
+            onAddItem={() => dispatch({ type: "addItem" })}
+            onRemoveItem={(id) => dispatch({ type: "removeItem", id })}
+          />
+        </div>
+      ) : (
+        <div className="flex flex-col gap-4">
+          <ReceiptUploader onFile={handleFile} onSample={handleSample} busy={busy} />
+          <ExtractionPanel
+            status={session.status}
+            error={session.error}
+            canRetry={hasLastImage}
+            onRetry={handleRetry}
+            onManual={handleManual}
+            onCancel={handleReset}
+          />
+          <p className="text-xs leading-5 text-zinc-500 dark:text-zinc-500">
+            Gambar dikirim ke API Gemini milik Google untuk dibaca, lalu tidak disimpan di server.
+            Nama peserta tetap di perangkatmu.
+          </p>
+        </div>
+      )}
     </main>
   );
+}
+
+function toFailure(error: unknown): ExtractionFailure {
+  if (error instanceof ExtractApiError) {
+    return {
+      code: error.code,
+      message: error.message,
+      retryAfterSeconds: error.retryAfterSeconds,
+    };
+  }
+  if (error instanceof Error && error.message === "image_decode_failed") {
+    return { code: "invalid_image", message: "Gambar tidak bisa dibuka. Coba file lain." };
+  }
+  return { code: "unknown", message: "Terjadi kesalahan. Coba lagi." };
 }

@@ -41,13 +41,23 @@ Open http://localhost:3000.
 src/
   app/
     api/extract/route.ts   POST /api/extract — validate image, call Gemini, return receipt JSON
-    page.tsx               landing shell
+    page.tsx               upload → compress → extract → edit orchestration
+  components/
+    receipt-uploader.tsx   camera / gallery / sample receipt entry points
+    extraction-panel.tsx   processing, cancel, error, retry, manual fallback
+    receipt-editor.tsx     item rows, tax/service/discount, live totals
+    money-input.tsx        numeric field that keeps raw text while typing
   lib/
-    types.ts               domain types (ReceiptItem, Participant, SplitResult)
+    types.ts               domain types (Receipt, ReceiptItem, SplitResult)
     money.ts               rupiah parsing and formatting
+    receipt.ts             receipt helpers and item edit rules
+    session.ts             session reducer and totals selectors
     split.ts               proportional split engine (integer rupiah, exact totals)
     extraction.ts          model prompt, JSON schema, output normalization
+    api-client.ts          typed /api/extract client
+    compress-image.ts      client-side downscale and re-encode
     rate-limit.ts          per-IP and global extraction caps
+    messages.ts            user-facing warning copy
     *.test.ts              unit and property tests
 ```
 
@@ -86,4 +96,6 @@ Rate limits: 20 requests/hour/IP, plus `GLOBAL_DAILY_EXTRACTION_CAP` (default 50
 
 ## Status
 
-Scaffold complete: domain layer, API route, tests, build. Remaining: upload/compress UI, editor, assignment screen, summary and clipboard export, sample receipts.
+Done: domain layer, split engine, extract API, upload and compression, extraction error handling with manual fallback, receipt editor with live totals, sample receipts.
+
+Next: participant management and item assignment, summary with clipboard export, session restore from `localStorage`, split engine wired into the UI.

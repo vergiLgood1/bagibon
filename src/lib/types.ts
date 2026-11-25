@@ -16,6 +16,16 @@ export interface Participant {
 /** Maps item id to the participant ids sharing that item. */
 export type Assignments = Record<string, string[]>;
 
+export interface Receipt {
+  merchant: string | null;
+  items: ReceiptItem[];
+  tax: Rupiah;
+  serviceCharge: Rupiah;
+  discount: Rupiah;
+  /** Grand total as printed on the receipt, used only to warn on mismatches. */
+  extractedGrandTotal: Rupiah | null;
+}
+
 export interface ParticipantShare {
   participantId: string;
   itemSubtotal: Rupiah;
