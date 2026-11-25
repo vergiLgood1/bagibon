@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitWithin, isAcceptedImageType, MAX_EDGE } from "./compress-image";
+import { fitWithin, isAcceptedImageType, MAX_EDGE, MAX_SELECTION_BYTES, uploadProblem } from "./compress-image";
 
 describe("fitWithin", () => {
   it("scales the longest edge down to the cap", () => {
@@ -28,5 +28,24 @@ describe("isAcceptedImageType", () => {
     expect(isAcceptedImageType("image/webp")).toBe(true);
     expect(isAcceptedImageType("image/svg+xml")).toBe(false);
     expect(isAcceptedImageType("application/pdf")).toBe(false);
+  });
+});
+
+describe("uploadProblem", () => {
+  it("passes a normal photo through", () => {
+    expect(uploadProblem({ type: "image/jpeg", size: 3_200_000 })).toBeNull();
+  });
+
+  it("rejects a format the API would refuse anyway", () => {
+    expect(uploadProblem({ type: "application/pdf", size: 1_000 })).toBe("unsupported_type");
+  });
+
+  it("rejects files over the selection cap, and accepts the cap itself", () => {
+    expect(uploadProblem({ type: "image/png", size: MAX_SELECTION_BYTES + 1 })).toBe("too_large");
+    expect(uploadProblem({ type: "image/png", size: MAX_SELECTION_BYTES })).toBeNull();
+  });
+
+  it("checks the format before the size", () => {
+    expect(uploadProblem({ type: "image/gif", size: MAX_SELECTION_BYTES + 1 })).toBe("unsupported_type");
   });
 });

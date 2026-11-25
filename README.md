@@ -80,7 +80,7 @@ Money is integer rupiah everywhere; no floating-point currency math.
 3. The discount is allocated against pre-discount totals; a share that would exceed a participant's headroom is moved to participants who still have room, so the whole discount is always applied.
 4. Unassigned items form their own bucket, so `Σ participant totals + unassigned total = grand total` exactly, in every case.
 
-Property tests assert those invariants over 500 randomized bills. Sharing is blocked while any item is unassigned.
+Property tests assert those invariants over 1,000 randomized bills. Sharing is blocked while any item is unassigned.
 
 ## API
 
@@ -104,6 +104,19 @@ Rate limits: 20 requests/hour/IP, plus `GLOBAL_DAILY_EXTRACTION_CAP` (default 50
 - Participant names stay in the browser; they are never sent to the server.
 - The restored session holds the edited line items, participants, and assignments only. The receipt image is not part of it, so a restored tab shows no thumbnail.
 - No accounts, no database, no cookies.
+
+## Upload limits
+
+A picked file is rejected before any decoding work starts: JPG, PNG, or WEBP only, up to 10 MB. Above that the app says so and offers manual entry instead.
+
+Accepted files are downscaled to a 1600 px longest edge, re-encoded as JPEG (which also strips EXIF), and stepped down the quality ladder until the payload fits 1.5 MB. The API caps the upload at 2 MB after that.
+
+## Accessibility
+
+- Assignment chips are `aria-pressed` buttons, and each change is announced in a polite live region.
+- The copy confirmation, extraction progress, and structurally blocked summary all announce via `aria-live`.
+- Extraction warnings render as dismissible banners.
+- `prefers-reduced-motion` disables the spinner, skeleton pulse, and transitions.
 
 ## Session restore
 

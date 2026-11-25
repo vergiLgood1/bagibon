@@ -1,7 +1,11 @@
 export const MAX_EDGE = 1600;
 export const MAX_UPLOAD_BYTES = 1_500_000;
+/** Ceiling for a picked file, before any decoding or compression happens. */
+export const MAX_SELECTION_BYTES = 10 * 1024 * 1024;
 export const QUALITY_LADDER = [0.8, 0.6, 0.45] as const;
 export const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+export type UploadProblem = "unsupported_type" | "too_large";
 
 export interface CompressedImage {
   blob: Blob;
@@ -11,6 +15,13 @@ export interface CompressedImage {
 
 export function isAcceptedImageType(type: string): boolean {
   return ACCEPTED_IMAGE_TYPES.includes(type);
+}
+
+/** Rejects a picked file at the boundary, before any decoding work starts. */
+export function uploadProblem(file: { type: string; size: number }): UploadProblem | null {
+  if (!isAcceptedImageType(file.type)) return "unsupported_type";
+  if (file.size > MAX_SELECTION_BYTES) return "too_large";
+  return null;
 }
 
 /** Scales a size down so its longest edge fits `maxEdge`. Never upscales. */

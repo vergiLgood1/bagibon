@@ -341,3 +341,51 @@ describe("restore", () => {
     expect(state.status).toBe("ready");
   });
 });
+
+describe("preview", () => {
+  it("swaps the full-size picture for the compressed one while reading", () => {
+    const processing = sessionReducer(initialSession, {
+      type: "processing",
+      previewUrl: "blob:full",
+    });
+    const swapped = sessionReducer(processing, { type: "preview", previewUrl: "blob:small" });
+
+    expect(swapped.previewUrl).toBe("blob:small");
+  });
+
+  it("ignores a late swap once the receipt is ready", () => {
+    const state = sessionReducer(ready(), { type: "preview", previewUrl: "blob:late" });
+
+    expect(state.status === "ready" ? state.previewUrl : null).toBe("blob:preview");
+  });
+});
+
+describe("dismissWarning", () => {
+  it("drops only the warning the user closed", () => {
+    const start = sessionReducer(initialSession, {
+      type: "extracted",
+      receipt: receipt(),
+      warnings: ["item_sum_mismatch", "grand_total_mismatch"],
+    });
+    const state = sessionReducer(start, {
+      type: "dismissWarning",
+      warning: "item_sum_mismatch",
+    });
+
+    expect(state.status === "ready" ? state.warnings : []).toEqual(["grand_total_mismatch"]);
+  });
+
+  it("keeps the receipt untouched", () => {
+    const start = sessionReducer(initialSession, {
+      type: "extracted",
+      receipt: receipt(),
+      warnings: ["item_sum_mismatch"],
+    });
+    const state = sessionReducer(start, {
+      type: "dismissWarning",
+      warning: "grand_total_mismatch",
+    });
+
+    expect(state.status === "ready" ? state.warnings : []).toEqual(["item_sum_mismatch"]);
+  });
+});

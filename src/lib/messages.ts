@@ -1,4 +1,5 @@
 import type { ExtractionWarning } from "./extraction";
+import type { UploadProblem } from "./compress-image";
 import { MAX_NAME_LENGTH, MAX_PARTICIPANTS, type NameProblem } from "./participants";
 
 export const WARNING_LABELS: Record<ExtractionWarning, string> = {
@@ -36,4 +37,9 @@ export const NAME_PROBLEM_MESSAGES: Record<NameProblem, string> = {
   too_long: `Nama maksimal ${MAX_NAME_LENGTH} karakter.`,
   duplicate: "Nama ini sudah dipakai.",
   limit: `Maksimal ${MAX_PARTICIPANTS} peserta.`,
+};
+
+export const UPLOAD_PROBLEM_MESSAGES: Record<UploadProblem, string> = {
+  unsupported_type: "Format gambar tidak didukung. Pakai JPG, PNG, atau WEBP.",
+  too_large: "Gambar lebih dari 10 MB. Coba foto ulang atau pilih file lain.",
 };

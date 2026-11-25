@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { AlertTriangle, Users } from "lucide-react";
 import { formatRupiah } from "@/lib/money";
 import type { Assignments, Participant, ReceiptItem } from "@/lib/types";
@@ -22,6 +23,25 @@ export function AssignmentBoard({
   onSetAssignees,
 }: AssignmentBoardProps) {
   const unassigned = new Set(unassignedItemIds);
+  /** Spoken confirmation, since the chips only report their own pressed state. */
+  const [announcement, setAnnouncement] = useState("");
+
+  function toggle(item: ReceiptItem, participant: Participant) {
+    const wasAssigned = (assignments[item.id] ?? []).includes(participant.id);
+    onToggle(item.id, participant.id);
+    setAnnouncement(
+      `${item.name || "Item"}: ${participant.name} ${wasAssigned ? "dihapus" : "dibagi"}.`,
+    );
+  }
+
+  function setAssignees(item: ReceiptItem, participantIds: string[]) {
+    onSetAssignees(item.id, participantIds);
+    setAnnouncement(
+      participantIds.length === 0
+        ? `${item.name || "Item"}: pembagian dikosongkan.`
+        : `${item.name || "Item"}: dibagi ke ${participantIds.length} peserta.`,
+    );
+  }
 
   return (
     <section className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
@@ -34,6 +54,10 @@ export function AssignmentBoard({
           </p>
         </div>
       </header>
+
+      <p role="status" aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
 
       {participants.length === 0 ? (
         <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
@@ -52,8 +76,8 @@ export function AssignmentBoard({
               participants={participants}
               assignees={assignments[item.id] ?? []}
               unassigned={unassigned.has(item.id)}
-              onToggle={(participantId) => onToggle(item.id, participantId)}
-              onSetAssignees={(ids) => onSetAssignees(item.id, ids)}
+              onToggle={(participant) => toggle(item, participant)}
+              onSetAssignees={(ids) => setAssignees(item, ids)}
             />
           ))}
         </ul>
@@ -67,7 +91,7 @@ interface ItemAssignmentProps {
   participants: Participant[];
   assignees: string[];
   unassigned: boolean;
-  onToggle: (participantId: string) => void;
+  onToggle: (participant: Participant) => void;
   onSetAssignees: (participantIds: string[]) => void;
 }
 
@@ -107,7 +131,7 @@ function ItemAssignment({
             <button
               key={participant.id}
               type="button"
-              onClick={() => onToggle(participant.id)}
+              onClick={() => onToggle(participant)}
               aria-pressed={selected}
               className={`max-w-[9rem] truncate rounded-full border px-3 py-1.5 text-sm font-medium transition ${
                 selected

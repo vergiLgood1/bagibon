@@ -109,7 +109,7 @@ bagibon is a zero-login web app that photographs a receipt, extracts line items 
 - *Copy summary* copies plain text with WhatsApp bold markers (`*...*`), e.g.:
 
   ```
-  *bagibon — Split Bill*
+  *bagibon — Bagi Bon*
   Total: Rp 245.000
 
   *Andi* — Rp 82.000
@@ -517,3 +517,4 @@ If `itemsTotal > 0`, `w(p) = base(p) / itemsTotal`; otherwise `w(p) = 1 / P`.
 - **Extraction model.** `gemini-3.1-flash-lite` with `thinkingBudget: 0`, one retry (16 s, then 10 s). The provider rejects a 9 s deadline with `400 INVALID_ARGUMENT`.
 - **Multi-item participants order.** Largest-remainder leftovers go to participants in list order, so the split is deterministic for a given participant order.
 - **Session restore scope.** The stored payload holds the edited receipt, participants, and assignments, never the image. A `savedAt` up to one minute in the future is still accepted, because tab clocks disagree.
+- **Summary header.** The share text opens with `bagibon — Bagi Bon`, since the recap is user-facing Indonesian copy pasted into a group chat. An earlier draft of US-06 showed `Split Bill`.

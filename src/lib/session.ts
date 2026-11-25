@@ -74,6 +74,7 @@ export type SessionStatus = SessionState["status"];
 
 export type SessionAction =
   | { type: "processing"; previewUrl: string }
+  | { type: "preview"; previewUrl: string }
   | { type: "extracted"; receipt: Receipt; warnings: ExtractionWarning[] }
   | { type: "restore"; receipt: Receipt; participants: Participant[]; assignments: Assignments }
   | { type: "failed"; error: ExtractionFailure }
@@ -87,7 +88,8 @@ export type SessionAction =
   | { type: "renameParticipant"; id: string; raw: string }
   | { type: "removeParticipant"; id: string }
   | { type: "toggleAssignment"; itemId: string; participantId: string }
-  | { type: "setItemAssignees"; itemId: string; participantIds: string[] };
+  | { type: "setItemAssignees"; itemId: string; participantIds: string[] }
+  | { type: "dismissWarning"; warning: ExtractionWarning };
 
 export const initialSession: IdleSession = {
   status: "idle",
@@ -111,6 +113,11 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
         warnings: [],
         error: null,
       };
+
+    // Compression swaps the full-size picture for the downscaled one.
+    case "preview":
+      if (state.status !== "processing") return state;
+      return { ...state, previewUrl: action.previewUrl };
 
     case "extracted":
       return {
@@ -230,6 +237,12 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
       return updateReady(state, (ready) => ({
         ...ready,
         assignments: setItemAssignees(ready.assignments, action.itemId, action.participantIds),
+      }));
+
+    case "dismissWarning":
+      return updateReady(state, (ready) => ({
+        ...ready,
+        warnings: ready.warnings.filter((warning) => warning !== action.warning),
       }));
 
     default:

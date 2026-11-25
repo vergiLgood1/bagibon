@@ -202,10 +202,10 @@ describe("splitBill", () => {
 });
 
 describe("split invariants (randomized)", () => {
-  it("keeps totals exact across 500 random bills", () => {
+  it("keeps totals exact across 1000 random bills", () => {
     const random = mulberry32(20261125);
 
-    for (let run = 0; run < 500; run += 1) {
+    for (let run = 0; run < 1000; run += 1) {
       const participantCount = Math.floor(random() * 7);
       const participants = Array.from({ length: participantCount }, (_, index) =>
         person(`p${index}`),

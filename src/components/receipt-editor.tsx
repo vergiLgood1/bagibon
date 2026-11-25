@@ -1,6 +1,6 @@
 "use client";
 
-import { Info, Plus, Trash2 } from "lucide-react";
+import { Info, Plus, Trash2, X } from "lucide-react";
 import { MoneyInput } from "@/components/money-input";
 import type { ExtractionWarning } from "@/lib/extraction";
 import { WARNING_LABELS } from "@/lib/messages";
@@ -17,6 +17,7 @@ interface ReceiptEditorProps {
   onCost: (field: "tax" | "serviceCharge" | "discount", raw: string) => void;
   onAddItem: () => void;
   onRemoveItem: (id: string) => void;
+  onDismissWarning: (warning: ExtractionWarning) => void;
 }
 
 export function ReceiptEditor({
@@ -28,16 +29,29 @@ export function ReceiptEditor({
   onCost,
   onAddItem,
   onRemoveItem,
+  onDismissWarning,
 }: ReceiptEditorProps) {
   return (
     <div className="flex w-full flex-col gap-4">
       {warnings.length > 0 ? (
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950/40">
-          <ul className="space-y-1 text-sm text-amber-900 dark:text-amber-100">
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-2xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950/40"
+        >
+          <ul className="space-y-2 text-sm text-amber-900 dark:text-amber-100">
             {warnings.map((warning) => (
-              <li key={warning} className="flex gap-2">
+              <li key={warning} className="flex items-start gap-2">
                 <Info aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>{WARNING_LABELS[warning]}</span>
+                <span className="flex-1">{WARNING_LABELS[warning]}</span>
+                <button
+                  type="button"
+                  onClick={() => onDismissWarning(warning)}
+                  aria-label={`Tutup peringatan: ${WARNING_LABELS[warning]}`}
+                  className="rounded-md p-1 text-amber-700 transition hover:bg-amber-100 dark:text-amber-300 dark:hover:bg-amber-900/40"
+                >
+                  <X aria-hidden className="h-4 w-4" />
+                </button>
               </li>
             ))}
           </ul>

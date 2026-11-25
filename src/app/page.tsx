@@ -8,7 +8,8 @@ import { ReceiptEditor } from "@/components/receipt-editor";
 import { ReceiptUploader } from "@/components/receipt-uploader";
 import { SplitSummary } from "@/components/split-summary";
 import { ExtractApiError, extractReceipt } from "@/lib/api-client";
-import { compressImage, isAcceptedImageType } from "@/lib/compress-image";
+import { compressImage, uploadProblem } from "@/lib/compress-image";
+import { UPLOAD_PROBLEM_MESSAGES } from "@/lib/messages";
 import {
   clearStoredSession,
   readStoredSession,
@@ -72,19 +73,20 @@ export default function Home() {
       const controller = new AbortController();
       abortRef.current = controller;
 
+      // Show the picture as soon as it is picked: compressing a phone photo
+      // takes long enough that a blank screen reads as a broken upload.
+      // Drop the previous receipt too, so a refresh mid-flow does not bring
+      // back a bill the user has already replaced.
+      clearStoredSession();
+      dispatch({ type: "processing", previewUrl: setPreview(image) ?? "" });
+
       try {
         const compressed = await compressImage(image);
         if (controller.signal.aborted) return;
 
         lastImageRef.current = compressed.blob;
         setHasLastImage(true);
-        // Drop the previous receipt: a refresh mid-extraction should not
-        // restore a bill the user has already replaced.
-        clearStoredSession();
-        dispatch({
-          type: "processing",
-          previewUrl: setPreview(compressed.blob) ?? "",
-        });
+        dispatch({ type: "preview", previewUrl: setPreview(compressed.blob) ?? "" });
 
         const { receipt, warnings } = await extractReceipt(compressed.blob, controller.signal);
         if (controller.signal.aborted) return;
@@ -100,13 +102,11 @@ export default function Home() {
 
   const handleFile = useCallback(
     (file: File) => {
-      if (!isAcceptedImageType(file.type)) {
+      const problem = uploadProblem(file);
+      if (problem !== null) {
         dispatch({
           type: "failed",
-          error: {
-            code: "unsupported_type",
-            message: "Format gambar tidak didukung. Pakai JPG, PNG, atau WEBP.",
-          },
+          error: { code: problem, message: UPLOAD_PROBLEM_MESSAGES[problem] },
         });
         return;
       }
@@ -200,6 +200,7 @@ export default function Home() {
               onCost={(field, raw) => dispatch({ type: "updateCost", field, raw })}
               onAddItem={() => dispatch({ type: "addItem" })}
               onRemoveItem={(id) => dispatch({ type: "removeItem", id })}
+              onDismissWarning={(warning) => dispatch({ type: "dismissWarning", warning })}
             />
 
             <ParticipantsPanel
@@ -229,6 +230,14 @@ export default function Home() {
       ) : (
         <div className="flex flex-col gap-4">
           <ReceiptUploader onFile={handleFile} onSample={handleSample} busy={busy} />
+          {session.previewUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={session.previewUrl}
+              alt="Pratinjau struk yang diunggah"
+              className="w-full rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800"
+            />
+          ) : null}
           <ExtractionPanel
             status={session.status}
             error={session.error}
