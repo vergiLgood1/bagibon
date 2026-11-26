@@ -68,7 +68,8 @@ src/
     compress-image.ts      client-side downscale and re-encode
     rate-limit.ts          per-IP and global extraction caps
     messages.ts            user-facing copy
-    *.test.ts              unit and property tests
+tests/
+  *.test.ts                unit and property tests; ignored by git, run with pnpm test
 ```
 
 ## Split model
