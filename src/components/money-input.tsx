@@ -25,8 +25,8 @@ export function MoneyInput({
   const [draft, setDraft] = useState<string | null>(null);
 
   return (
-    <label className={`flex flex-col gap-1 text-xs text-zinc-500 ${className}`}>
-      {label}
+    <label className={`flex min-w-0 flex-col gap-1 ${className}`}>
+      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-nota">{label}</span>
       <input
         type="text"
         inputMode="numeric"
@@ -38,7 +38,7 @@ export function MoneyInput({
           setDraft(raw);
           onRawChange(raw);
         }}
-        className="rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-base text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:focus:border-zinc-100"
+        className="field field-mono"
       />
     </label>
   );

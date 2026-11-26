@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, Check, Copy, MessageCircle } from "lucide-react";
+import { AlertTriangle, Check, Copy } from "lucide-react";
 import { formatRupiah } from "@/lib/money";
 import { blockedReasonMessage, summaryToText, type Summary } from "@/lib/summary";
 
@@ -38,28 +38,25 @@ export function SplitSummary({ summary }: SplitSummaryProps) {
   }
 
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
-      <header className="flex items-start gap-2">
-        <MessageCircle aria-hidden className="mt-1 h-5 w-5 shrink-0 text-zinc-500" />
-        <div>
-          <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">Ringkasan</h2>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            Total tiap orang, siap ditempel ke grup chat.
-          </p>
-        </div>
-      </header>
+    <section className="nota-sheet p-4">
+      <div className="nota-head">
+        <h2 className="nota-title">Ringkasan</h2>
+        <span className={`stamp ${summary.canShare ? "text-nota" : "text-strike"}`}>
+          {summary.canShare ? "Lengkap" : "Tertunda"}
+        </span>
+      </div>
+      <p className="mt-3 text-sm leading-6 text-ink/70">
+        Total tiap orang, siap ditempel ke grup chat.
+      </p>
 
       {!summary.canShare ? (
-        <div
-          role="status"
-          className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-950/40"
-        >
-          <p className="flex items-center gap-2 text-sm font-medium text-amber-900 dark:text-amber-100">
+        <div role="status" className="mt-4 border border-strike bg-strike-soft p-3">
+          <p className="flex items-center gap-2 text-sm font-bold text-[#7a1e14]">
             <AlertTriangle aria-hidden className="h-4 w-4 shrink-0" />
             {blockedReasonMessage(summary.blockedReason)}
           </p>
           {summary.unassignedNames.length > 0 ? (
-            <ul className="mt-2 space-y-1 text-sm text-amber-800 dark:text-amber-300">
+            <ul className="mt-2 space-y-1 font-mono text-xs text-[#8a3b2f]">
               {summary.unassignedNames.map((name, index) => (
                 <li key={`${name}-${index}`}>• {name}</li>
               ))}
@@ -70,39 +67,36 @@ export function SplitSummary({ summary }: SplitSummaryProps) {
 
       {summary.entries.length > 0 ? (
         <ul className="mt-4 space-y-3">
-          {summary.entries.map((entry) => (
-            <li
-              key={entry.participantId}
-              className="rounded-xl border border-zinc-200 p-3 dark:border-zinc-800"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <span className="flex min-w-0 items-center gap-2">
-                  <span
-                    aria-hidden
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-xs font-semibold text-white dark:bg-zinc-50 dark:text-zinc-900"
-                  >
-                    {entry.initials}
+          {summary.entries.map((entry, index) => (
+            <li key={entry.participantId} className="carbon-slip p-3 pl-6">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-carbon">
+                    Salinan {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="truncate font-medium text-zinc-900 dark:text-zinc-50">
+                  <span className="mt-0.5 block truncate text-sm font-bold uppercase tracking-[0.06em] text-ink">
                     {entry.name}
                   </span>
-                </span>
-                <span className="shrink-0 font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
-                  {formatRupiah(entry.total)}
-                </span>
+                </div>
+                <div className="shrink-0 text-right">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-ink/70">
+                    Bagian
+                  </span>
+                  <span className="block font-mono text-2xl font-semibold tabular-nums text-carbon">
+                    {formatRupiah(entry.total)}
+                  </span>
+                </div>
               </div>
 
               {entry.lines.length > 0 ? (
-                <dl className="mt-2.5 space-y-1 text-xs">
-                  {entry.lines.map((line, index) => (
+                <dl className="mt-2 space-y-1 border-t border-dashed border-carbon/25 pt-2 font-mono text-[11px]">
+                  {entry.lines.map((line, lineIndex) => (
                     <div
-                      key={`${line.kind}-${index}`}
+                      key={`${line.kind}-${lineIndex}`}
                       className="flex items-baseline justify-between gap-3"
                     >
-                      <dt className="min-w-0 truncate text-zinc-600 dark:text-zinc-400">
-                        {line.label}
-                      </dt>
-                      <dd className="shrink-0 tabular-nums text-zinc-700 dark:text-zinc-300">
+                      <dt className="min-w-0 truncate text-carbon/80">{line.label}</dt>
+                      <dd className="shrink-0 tabular-nums text-carbon">
                         {line.negative ? "- " : ""}
                         {formatRupiah(line.amount)}
                       </dd>
@@ -115,18 +109,18 @@ export function SplitSummary({ summary }: SplitSummaryProps) {
         </ul>
       ) : null}
 
-      <dl className="mt-4 space-y-2 border-t border-dashed border-zinc-200 pt-4 text-sm dark:border-zinc-800">
+      <dl className="mt-4 space-y-2 border-t-2 border-ink pt-3 text-sm">
         {summary.unassignedNames.length > 0 ? (
-          <div className="flex items-center justify-between">
-            <dt className="text-amber-700 dark:text-amber-400">Belum dibagi</dt>
-            <dd className="tabular-nums text-amber-700 dark:text-amber-400">
+          <div className="flex items-baseline justify-between gap-3">
+            <dt className="font-bold text-strike">Belum dibagi</dt>
+            <dd className="font-mono tabular-nums text-strike">
               {formatRupiah(summary.unassignedTotal)}
             </dd>
           </div>
         ) : null}
-        <div className="flex items-center justify-between text-base">
-          <dt className="font-medium text-zinc-900 dark:text-zinc-50">Total</dt>
-          <dd className="font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
+        <div className="flex items-baseline justify-between gap-3">
+          <dt className="text-sm font-bold uppercase tracking-[0.14em] text-nota">Total</dt>
+          <dd className="font-mono text-2xl font-semibold tabular-nums text-carbon">
             {formatRupiah(summary.grandTotal)}
           </dd>
         </div>
@@ -137,7 +131,7 @@ export function SplitSummary({ summary }: SplitSummaryProps) {
           type="button"
           onClick={copy}
           disabled={!summary.canShare}
-          className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
+          className="btn-primary"
         >
           {copied ? (
             <>
@@ -151,17 +145,14 @@ export function SplitSummary({ summary }: SplitSummaryProps) {
             </>
           )}
         </button>
-        <span role="status" aria-live="polite" className="text-sm text-zinc-600 dark:text-zinc-400">
+        <span role="status" aria-live="polite" className="text-sm text-ink/70">
           {copied ? "Ringkasan tersalin ke clipboard." : ""}
         </span>
       </div>
 
       {manual ? (
         <div className="mt-3">
-          <label
-            htmlFor="summary-text"
-            className="text-xs font-medium text-zinc-600 dark:text-zinc-400"
-          >
+          <label htmlFor="summary-text" className="text-xs font-medium text-ink/70">
             Clipboard diblokir browser. Salin teks berikut secara manual:
           </label>
           <textarea
@@ -170,7 +161,7 @@ export function SplitSummary({ summary }: SplitSummaryProps) {
             rows={10}
             value={text}
             onFocus={(event) => event.currentTarget.select()}
-            className="mt-1 w-full rounded-lg border border-zinc-300 bg-zinc-50 p-3 font-mono text-xs text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+            className="field mt-1 font-mono text-xs"
           />
         </div>
       ) : null}

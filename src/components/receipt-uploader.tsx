@@ -24,14 +24,20 @@ export function ReceiptUploader({ onFile, onSample, busy }: ReceiptUploaderProps
   }
 
   return (
-    <section className="w-full rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-      <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">Unggah struk</h2>
-      <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-        Foto atau pilih gambar struk. Format JPG, PNG, atau WEBP maksimal 10 MB.
-      </p>
+    <section className="nota-sheet nota-ruled p-5">
+      <div className="nota-head">
+        <h2 className="nota-title">Unggah struk</h2>
+        <span className="nota-meta text-right">
+          JPG · PNG · WEBP
+          <br />
+          maks 10 MB
+        </span>
+      </div>
+
+      <p className="mt-3 text-sm leading-6 text-ink/70">Foto atau pilih gambar struk.</p>
 
       <div className="mt-4 grid grid-cols-2 gap-3">
-        <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl bg-zinc-900 px-4 py-5 text-center text-sm font-medium text-white transition hover:bg-zinc-700">
+        <label className="btn-primary cursor-pointer flex-col py-5 text-sm">
           <Camera aria-hidden className="h-5 w-5" />
           Ambil foto
           <input
@@ -43,7 +49,7 @@ export function ReceiptUploader({ onFile, onSample, busy }: ReceiptUploaderProps
             disabled={busy}
           />
         </label>
-        <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-zinc-300 px-4 py-5 text-center text-sm font-medium text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-900">
+        <label className="btn-ghost cursor-pointer flex-col py-5 text-sm">
           <Images aria-hidden className="h-5 w-5" />
           Pilih dari galeri
           <input
@@ -56,8 +62,8 @@ export function ReceiptUploader({ onFile, onSample, busy }: ReceiptUploaderProps
         </label>
       </div>
 
-      <div className="mt-5 border-t border-dashed border-zinc-200 pt-4 dark:border-zinc-800">
-        <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+      <div className="mt-5 border-t border-dashed border-rule pt-4">
+        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-nota">
           Belum punya foto struk?
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -67,7 +73,7 @@ export function ReceiptUploader({ onFile, onSample, busy }: ReceiptUploaderProps
               type="button"
               onClick={() => onSample(sample.url)}
               disabled={busy}
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2.5 text-sm font-medium text-zinc-900 transition hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-900"
+              className="btn-ghost"
             >
               <Sparkles aria-hidden className="h-4 w-4" />
               {sample.label}

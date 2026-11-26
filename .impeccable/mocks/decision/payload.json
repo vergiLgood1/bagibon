@@ -1,0 +1,148 @@
+{
+  "title": "Choose the visual world",
+  "question": "The roll assigned Buku Tabungan. Keep it, take an alternate, or re-roll. Every sketch is a first viewport — the split screen with real numbers.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Buku Tabungan",
+      "kicker": "THE ROLL",
+      "lineage": "Indonesian bank passbook and dot-matrix statement print",
+      "thesis": "The split as a passbook: dot-matrix rows, a running saldo column per person, and a LUNAS stamp when their share settles.",
+      "palette": ["#0B3D2E", "#E9F3E6", "#10233F", "#C62828"],
+      "materials": ["security paper tint", "dot-matrix print", "rubber stamp"],
+      "viewport": "A green passbook spread over the whole first screen: receipt rows as ledger lines on the left, the three participant saldo columns on the right, LUNAS stamps on the settled two.",
+      "risk": "A bureaucratic look reads cold if the stamps and the ledger's hand marks do not carry the warmth.",
+      "raised": [
+        {
+          "from": "challenger-timetable",
+          "raise": "Rank comes from weight, case and reversal on one numeral grid, never from extra sizes or colours."
+        },
+        {
+          "from": "challenger-variable-font",
+          "raise": "Assigning an item recomputes every saldo in place, on press, with the changed rows stamping themselves."
+        },
+        {
+          "from": "challenger-videofeed",
+          "raise": "On a phone one section owns the viewport at a time while the receipt stub stays fixed."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Nota Carbon",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Indonesian nota and kwitansi carbon-copy pads",
+      "thesis": "Each participant gets a carbon copy of their own share; the payer keeps the original.",
+      "palette": ["#F5F0E6", "#1E4D3B", "#CE3B2C", "#4A3A6B"],
+      "materials": ["carbon-copy stock", "serial numbering", "perforated edge"],
+      "viewport": "The original nota on the left, each participant's carbon copy fanned out on the right, their total struck in carbon purple.",
+      "risk": "Also the direction most runs in this category land on: the receipt app that looks like a receipt.",
+      "html": ".impeccable/mocks/decision/model-pick.html"
+    },
+    {
+      "id": "challenger-timetable",
+      "kind": "challenger",
+      "catalogId": "rw-timetable-slide-rack",
+      "label": "Timetable Rack",
+      "kicker": "CHALLENGER",
+      "verdict": "competitive",
+      "lineage": "1970s pocket railway timetables on a lit rack",
+      "thesis": "Every column set at one size, so the receipt reads as a departure board and rank is carried by weight and case.",
+      "palette": ["#D9A227", "#3C4A57", "#F1EBDD", "#C0392B"],
+      "materials": ["tinted acetate", "lit goldenrod bed", "ruled columns"],
+      "viewport": "Goldenrod bed under slate glass; item columns raked a few degrees with flat baselines, the participant totals pinned at the right edge.",
+      "risk": "Reads as a novelty timetable if the column rhythm is not exact.",
+      "case": "Keeps product clarity (one numeral grid, rank by weight) but loses audience identification: nobody at a dinner table reads a departure rack.",
+      "html": ".impeccable/mocks/decision/challenger-timetable.html"
+    },
+    {
+      "id": "challenger-crouwel",
+      "kind": "challenger",
+      "catalogId": "crouwel-grid-specimen",
+      "label": "Construction Grid",
+      "kicker": "CHALLENGER",
+      "verdict": "competitive",
+      "lineage": "Wim Crouwel gridded type specimens",
+      "thesis": "The layout grid stays visible, and every figure snaps to it like a cell in a constructed letterform.",
+      "palette": ["#F7F7F5", "#1D1D1B", "#2F5BE0", "#FF5A36"],
+      "materials": ["visible construction grid", "stark saturated plane", "monumental grotesk"],
+      "viewport": "Faint blue gridlines across the sheet, the running total set as a monumental figure assembled from cells, receipt rows lodged in the same grid.",
+      "risk": "The grid can dominate the arithmetic and make a two-minute task feel like an exercise.",
+      "case": "Keeps the numeral grid honest and visible, but the monumental letterforms cost audience identification.",
+      "html": ".impeccable/mocks/decision/challenger-crouwel.html"
+    },
+    {
+      "id": "challenger-ticketwallet",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-jet-age-ticket-wallet",
+      "label": "Ticket Wallet",
+      "kicker": "CHALLENGER",
+      "verdict": "competitive",
+      "lineage": "jet-age airline ticket wallets with carbon coupons",
+      "thesis": "One coupon per participant: tear off a leg, stamp it used, and the wallet shows only what remains.",
+      "palette": ["#12305C", "#C8102E", "#FBFBF9", "#5B2C6F"],
+      "materials": ["carbon coupon stock", "perforation", "VOID stamp"],
+      "viewport": "Carrier navy wallet with three white coupons fanned slightly, each ruled into fare boxes; the receipt rolls up as the itinerary strip along the top.",
+      "risk": "Air-travel ephemera is a costume for most people under thirty.",
+      "case": "Coupon-per-leg maps cleanly onto one row per person, but travel paperwork is less everyday than a passbook.",
+      "html": ".impeccable/mocks/decision/challenger-ticketwallet.html"
+    },
+    {
+      "id": "challenger-variable-font",
+      "kind": "challenger",
+      "catalogId": "variable-font-specimen",
+      "label": "Type Specimen",
+      "kicker": "CHALLENGER",
+      "verdict": "declined",
+      "lineage": "interactive variable-font specimens",
+      "thesis": "A live specimen where dragging an axis rewrites the page.",
+      "palette": ["#FBFBF8", "#111111", "#2F5BE0"],
+      "materials": ["specimen paper", "live axis readout"],
+      "viewport": "One enormous figure filling the screen with a slider under it.",
+      "risk": "A designer's toy in a task nobody wants to play with.",
+      "kept": "Direct manipulation with immediate visible consequence."
+    },
+    {
+      "id": "challenger-zoomap",
+      "kind": "challenger",
+      "catalogId": "aww2-zoo-gardens-guide-map",
+      "label": "Guide Map",
+      "kicker": "CHALLENGER",
+      "verdict": "declined",
+      "lineage": "1970s zoo and gardens guide maps",
+      "thesis": "Every area a swelling flat-colour lobe divided by its own coastline.",
+      "palette": ["#8ED462", "#F5F1E4", "#FF705D", "#F5E211"],
+      "materials": ["flat unmodulated colour", "single-path geography"],
+      "viewport": "One green lobe swelling past two frame edges, with capsule labels pinned to its coast.",
+      "risk": "A landmass does not have to be read to add up a bill.",
+      "kept": "One geometry drives layout, art and state together."
+    },
+    {
+      "id": "challenger-videofeed",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-vertical-video-feed-surface",
+      "label": "Fed by the Frame",
+      "kicker": "CHALLENGER",
+      "verdict": "declined",
+      "lineage": "vertical media feed surfaces",
+      "thesis": "One item owns the viewport and the next is one flick away.",
+      "palette": ["#0E0E10", "#FFFFFF", "#FF3B5C"],
+      "materials": ["full-bleed media", "glyph rail"],
+      "viewport": "One receipt line filling the frame with a stack of action glyphs at the right.",
+      "risk": "Paging a ten-line receipt turns a list into a slideshow.",
+      "kept": "One focused object owns the viewport at a time."
+    }
+  ],
+  "reroll": {
+    "registers": ["safer", "bolder"]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": true
+  },
+  "canon": true,
+  "steer": true
+}

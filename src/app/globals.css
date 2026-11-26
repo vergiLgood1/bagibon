@@ -1,28 +1,84 @@
 @import "tailwindcss";
 
+/*
+ * Nota Carbon design tokens.
+ * The app is a carbon-copy nota: a warm paper ground, a deep green shell,
+ * red for the primary action and blocked state, and carbon purple for every
+ * computed figure or filled assignment cell.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --stock: #f5f0e6;
+  --paper: #fffdf6;
+  --ink: #232323;
+  --nota: #1e4d3b;
+  --nota-deep: #143528;
+  --nota-mist: #9dc4ac;
+  --carbon: #4a3a6b;
+  --strike: #ce3b2c;
+  --strike-soft: #fbe9e7;
+  --pending: #8a6b00;
+  --pending-soft: #f6eccd;
+  --rule: #b9ae97;
+  --rule-strong: rgba(35, 35, 35, 0.28);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-stock: var(--stock);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-nota: var(--nota);
+  --color-nota-deep: var(--nota-deep);
+  --color-nota-mist: var(--nota-mist);
+  --color-carbon: var(--carbon);
+  --color-strike: var(--strike);
+  --color-strike-soft: var(--strike-soft);
+  --color-pending: var(--pending);
+  --color-pending-soft: var(--pending-soft);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-spline-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--stock);
+  color: var(--ink);
+  caret-color: var(--carbon);
+  background-image: radial-gradient(rgba(30, 77, 59, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+::selection {
+  background-color: var(--nota);
+  color: var(--paper);
+}
+
+* {
+  scrollbar-color: var(--rule) var(--stock);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--stock);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border: 3px solid var(--stock);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8d8370;
+}
+
+/* Visible focus on every interactive control, in the fill colour of the world. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--carbon);
+  outline-offset: 2px;
 }
 
 /* Respect the OS setting: no spinner, pulse, or transition motion. */
@@ -34,5 +90,155 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* A sheet of nota paper: flat, hairline border, no radius. */
+  .nota-sheet {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid rgba(35, 35, 35, 0.16);
+    box-shadow: 0 1px 2px rgba(35, 35, 35, 0.05);
+  }
+
+  /* Optional inner dashed rule, like the printed frame on a kwitansi. */
+  .nota-ruled::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed rgba(30, 77, 59, 0.2);
+    pointer-events: none;
+  }
+
+  .nota-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .nota-title {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--nota);
+  }
+
+  .nota-meta {
+    font-family: var(--font-spline-mono), monospace;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    color: #6b6152;
+  }
+
+  /* Form fields keep a ruled-paper edge, never a rounded pill. */
+  .field {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--rule-strong);
+    background: #fff;
+    padding: 0.55rem 0.7rem;
+    font-size: 1rem;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .field:focus {
+    border-color: var(--nota);
+    box-shadow: 0 0 0 2px rgba(30, 77, 59, 0.16);
+  }
+
+  .field::placeholder {
+    color: #6b6152;
+    opacity: 1;
+  }
+
+  .field-plain {
+    border-color: transparent;
+    background: transparent;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+
+  .field-plain:hover {
+    border-color: var(--rule-strong);
+  }
+
+  .field-mono {
+    font-family: var(--font-spline-mono), monospace;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  /* A rubber stamp: the world's state vocabulary. */
+  .stamp {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.5rem;
+    border: 2px solid currentColor;
+    transform: rotate(-4deg);
+  }
+
+  /* Signature move: a carbon copy of the bill, torn down the left edge. */
+  .carbon-slip {
+    position: relative;
+    background: #fbf6ec;
+    border: 1px solid rgba(74, 58, 107, 0.3);
+    box-shadow: 0 1px 2px rgba(35, 35, 35, 0.06);
+  }
+
+  .carbon-slip::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 14px;
+    background: radial-gradient(circle at 0 9px, transparent 6px, var(--stock) 6.5px) 0 0 / 14px 18px;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .btn-primary {
+    background: var(--nota);
+    color: #eef5f0;
+    padding: 0.7rem 1.1rem;
+  }
+
+  .btn-primary:hover {
+    background: var(--nota-deep);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--nota);
+    border: 2px solid var(--nota);
+    padding: 0.62rem 1rem;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(30, 77, 59, 0.08);
+  }
+
+  .btn-primary:disabled,
+  .btn-ghost:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }

@@ -41,9 +41,14 @@ export function ParticipantsPanel({
   }
 
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
-      <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">Peserta</h2>
-      <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+    <section className="nota-sheet p-4">
+      <div className="nota-head">
+        <h2 className="nota-title">Peserta</h2>
+        <span className="nota-meta">
+          {participants.length}/{MAX_PARTICIPANTS}
+        </span>
+      </div>
+      <p className="mt-3 text-sm leading-6 text-ink/70">
         Nama hanya tersimpan di perangkatmu, tidak dikirim ke server.
       </p>
 
@@ -59,30 +64,26 @@ export function ParticipantsPanel({
           disabled={full}
           aria-invalid={error !== null}
           aria-describedby={error ? "participant-error" : undefined}
-          className="min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-base text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:focus:border-zinc-100"
+          className="field min-w-0 flex-1"
         />
-        <button
-          type="submit"
-          disabled={full}
-          className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-3 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-700 disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
-        >
+        <button type="submit" disabled={full} className="btn-primary">
           <UserPlus aria-hidden className="h-4 w-4" />
           Tambah
         </button>
       </form>
 
       {error ? (
-        <p id="participant-error" role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
+        <p id="participant-error" role="alert" className="mt-2 text-sm text-strike">
           {error}
         </p>
       ) : null}
 
       {participants.length === 0 ? (
-        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 text-sm text-ink/70">
           Belum ada peserta. Tambahkan minimal satu orang untuk mulai membagi.
         </p>
       ) : (
-        <ul className="mt-4 space-y-2">
+        <ul className="mt-2">
           {participants.map((participant) => (
             <ParticipantRow
               key={participant.id}
@@ -134,7 +135,7 @@ function ParticipantRow({
   }
 
   return (
-    <li className="rounded-xl border border-zinc-200 p-2 dark:border-zinc-800">
+    <li className="border-b border-dashed border-rule py-1">
       <div className="flex items-center gap-2">
         <input
           type="text"
@@ -158,25 +159,23 @@ function ParticipantRow({
           }}
           aria-label="Nama peserta"
           aria-invalid={invalid}
-          className="min-w-0 flex-1 rounded-lg border border-transparent bg-transparent px-2 py-2 text-base text-zinc-900 outline-none hover:border-zinc-300 focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 dark:text-zinc-50 dark:hover:border-zinc-700 dark:focus:border-zinc-100"
+          className="field field-plain min-w-0 flex-1 font-medium"
         />
-        <span className="shrink-0 text-xs text-zinc-500">
+        <span className="shrink-0 font-mono text-[11px] text-ink/70">
           {assignedItems > 0 ? `${assignedItems} item` : "belum"}
         </span>
         <button
           type="button"
           onClick={() => onRemove(participant.id)}
           aria-label={`Hapus ${participant.name}`}
-          className="rounded-lg p-2 text-zinc-500 transition hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40"
+          className="shrink-0 p-2 text-strike transition hover:bg-strike-soft"
         >
           <X aria-hidden className="h-4 w-4" />
         </button>
       </div>
 
       {invalid ? (
-        <p className="px-2 pb-1 text-xs text-red-600 dark:text-red-400">
-          {NAME_PROBLEM_MESSAGES[problem]}
-        </p>
+        <p className="px-2 pb-1 text-xs text-strike">{NAME_PROBLEM_MESSAGES[problem]}</p>
       ) : null}
     </li>
   );

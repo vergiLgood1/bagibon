@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Buku Tabungan — first viewport</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0B3D2E; --green2:#12533E; --paper:#E9F3E6; --rule:#7FA893;
+    --ink:#10233F; --red:#C62828; --gold:#C9A227;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1440px;height:900px;overflow:hidden}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:Archivo,system-ui,sans-serif;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(16,35,63,.05) 0 1px,transparent 1px 26px),
+      repeating-linear-gradient(90deg,rgba(16,35,63,.04) 0 1px,transparent 1px 26px);
+  }
+  /* passbook cover strip */
+  .cover{
+    height:96px;background:var(--green);color:#EAF3EC;display:flex;align-items:center;
+    justify-content:space-between;padding:0 40px;border-bottom:6px solid var(--gold);
+  }
+  .mark{font-weight:800;letter-spacing:.34em;font-size:30px}
+  .mark small{display:block;font-size:12px;letter-spacing:.28em;font-weight:600;color:#9DC4AC;margin-top:4px}
+  .cover .meta{font-family:"Spline Sans Mono",monospace;font-size:16px;text-align:right;line-height:1.7;color:#CFE3D6}
+  .cover .meta b{color:#fff;font-weight:600}
+
+  .sheet{display:grid;grid-template-columns:1.45fr 1fr;height:804px}
+  .ledger{padding:30px 34px 0 40px;border-right:2px solid var(--rule)}
+  .ledger h1{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1}
+  .ledger .sub{font-family:"Spline Sans Mono",monospace;font-size:15px;margin-top:8px;color:#3C5A6E}
+  table{border-collapse:collapse;width:100%;margin-top:22px}
+  th{
+    font-size:13px;letter-spacing:.22em;font-weight:700;text-transform:uppercase;color:#2C4A3C;
+    border-bottom:3px solid var(--ink);padding:0 0 8px;text-align:right;
+  }
+  th:first-child{text-align:left}
+  td{
+    font-family:"Spline Sans Mono",monospace;font-size:16px;padding:9px 0;text-align:right;
+    border-bottom:1px dotted rgba(16,35,63,.35);
+  }
+  td:first-child{text-align:left;font-family:Archivo,sans-serif;font-weight:500;font-size:17px}
+  tr.charge td{color:#3C5A6E;font-size:15px}
+  tr.total td{
+    font-size:34px;font-weight:600;border-bottom:none;padding-top:16px;letter-spacing:-.01em;
+  }
+  tr.total td:first-child{font-family:Archivo,sans-serif;font-size:20px;letter-spacing:.14em;text-transform:uppercase}
+
+  .saldo{padding:30px 40px 0 30px}
+  .saldo .head{
+    font-size:13px;letter-spacing:.24em;font-weight:700;text-transform:uppercase;color:#2C4A3C;
+    border-bottom:3px solid var(--ink);padding-bottom:8px;
+  }
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px dotted rgba(16,35,63,.35)}
+  .row .who{font-size:20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .row .who em{display:block;font-style:normal;font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:0;text-transform:none;color:#3C5A6E;margin-top:6px;font-weight:400}
+  .row .amt{font-family:"Spline Sans Mono",monospace;font-size:34px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+  .stamp{
+    font-family:Archivo,sans-serif;font-size:17px;font-weight:800;letter-spacing:.2em;
+    color:var(--red);border:3px solid var(--red);padding:6px 10px;transform:rotate(-6deg);
+    white-space:nowrap;
+  }
+  .stamp.due{color:#8A6B00;border-color:#8A6B00;transform:rotate(-3deg)}
+  .note{
+    margin-top:26px;background:#FBE9E7;border-left:6px solid var(--red);padding:14px 16px;
+    font-size:14px;line-height:1.5;
+  }
+  .note b{font-size:15px}
+  .actions{display:flex;gap:12px;margin-top:20px}
+  .btn{
+    font-family:Archivo,sans-serif;font-size:17px;font-weight:700;letter-spacing:.06em;
+    background:var(--green);color:#EAF3EC;border:0;padding:16px 24px;
+  }
+  .btn.ghost{background:transparent;color:var(--green);border:3px solid var(--green)}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="mark">BAGIBON<small>BUKU SIMPANAN BERSAMA</small></div>
+  <div class="meta">
+    No. <b>0001</b> · <b>3</b> penyimpan<br>
+    Rumah Makan Sederhana · <b>26/11/2026 20.14</b>
+  </div>
+</div>
+
+<div class="sheet">
+  <section class="ledger">
+    <h1>Nasi Rendang, Ayam Pop<br>dan sisanya.</h1>
+    <p class="sub">Salinan asli · 5 baris · 3 penyimpan</p>
+    <table>
+      <thead><tr><th>Uraian</th><th>Nominal</th></tr></thead>
+      <tbody>
+        <tr><td>Nasi Rendang <span style="color:#3C5A6E">×2</span></td><td>90.000</td></tr>
+        <tr><td>Ayam Pop</td><td>38.000</td></tr>
+        <tr><td>Sayur Daun Singkong</td><td>15.000</td></tr>
+        <tr><td>Es Teh Manis <span style="color:#3C5A6E">×3</span></td><td>18.000</td></tr>
+        <tr><td>Kerupuk</td><td>5.000</td></tr>
+        <tr class="charge"><td>Service 5%</td><td>8.300</td></tr>
+        <tr class="charge"><td>PB1 10%</td><td>16.600</td></tr>
+        <tr class="total"><td>Saldo akhir</td><td>Rp 190.900</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="saldo">
+    <div class="head">Saldo tiap penyimpan</div>
+    <div class="row">
+      <div class="who">Andi<em>Simpanan 01</em></div>
+      <div class="amt">61.967</div>
+      <div class="stamp">LUNAS</div>
+    </div>
+    <div class="row">
+      <div class="who">Budi<em>Simpanan 02</em></div>
+      <div class="amt">61.967</div>
+      <div class="stamp">LUNAS</div>
+    </div>
+    <div class="row">
+      <div class="who">Citra<em>Simpanan 03</em></div>
+      <div class="amt">61.966</div>
+      <div class="stamp">LUNAS</div>
+    </div>
+    <div class="row" style="border-bottom-color:var(--red)">
+      <div class="who">Belum dibagi<em>Kerupuk</em></div>
+      <div class="amt" style="color:var(--red)">5.000</div>
+      <div class="stamp due">TERTUNDA</div>
+    </div>
+    <div class="note">
+      <b>Kerupuk belum dibagi.</b> Tetapkan pemiliknya dulu, baru ringkasan bisa disalin.
+    </div>
+    <div class="actions">
+      <button class="btn" style="background:#8FA79A;color:#EFF5F0">Salin ringkasan</button>
+      <button class="btn ghost">Ubah baris</button>
+    </div>
+  </section>
+</div>
+</body>
+</html>

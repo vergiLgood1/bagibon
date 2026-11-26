@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Ticket Wallet — first viewport</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12305C; --navy2:#1B3F73; --red:#C8102E; --white:#FBFBF9;
+    --purple:#5B2C6F; --ink:#1A2233; --rule:rgba(251,251,249,.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1440px;height:900px;overflow:hidden}
+  body{
+    background:var(--navy);color:var(--white);font-family:Archivo,system-ui,sans-serif;
+    background-image:linear-gradient(140deg,var(--navy2) 0%,var(--navy) 58%);
+  }
+  .strip{
+    height:104px;background:var(--white);color:var(--ink);display:flex;align-items:center;
+    gap:22px;padding:0 40px;border-bottom:8px solid var(--red);
+  }
+  .strip .mark{font-weight:800;letter-spacing:.3em;font-size:26px;color:var(--navy)}
+  .strip .itinerary{display:flex;align-items:baseline;gap:10px;overflow:hidden;flex:1;
+    font-family:"Spline Sans Mono",monospace;font-size:15px;color:#3A4A66;white-space:nowrap}
+  .strip .itinerary b{color:var(--ink);font-weight:600}
+  .strip .itinerary .dash{color:var(--red);font-weight:700}
+  .strip .tot{text-align:right;font-family:"Spline Sans Mono",monospace}
+  .strip .tot .k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6B7A96;font-weight:700}
+  .strip .tot .v{font-size:30px;font-weight:600;letter-spacing:-.02em}
+  .strip .tot .v small{font-size:15px;color:#6B7A96}
+
+  .wallet{padding:34px 40px 0}
+  .wallet .cap{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+  .wallet .cap h1{font-size:15px;letter-spacing:.28em;font-weight:800;text-transform:uppercase;color:#9FB4DD}
+  .wallet .cap .note{font-family:"Spline Sans Mono",monospace;font-size:14px;color:#C3D0EA}
+
+  .fan{display:flex;gap:0;align-items:flex-start}
+  .coupon{
+    background:var(--white);color:var(--ink);width:392px;padding:22px 24px 20px 40px;
+    position:relative;box-shadow:0 20px 40px rgba(0,0,0,.35);
+  }
+  .coupon + .coupon{margin-left:-12px}
+  .coupon::before{
+    content:"";position:absolute;left:20px;top:0;bottom:0;width:2px;
+    background:repeating-linear-gradient(180deg,rgba(18,48,92,.55) 0 7px,transparent 7px 14px);
+  }
+  .coupon .kind{font-size:11px;letter-spacing:.24em;font-weight:800;text-transform:uppercase;color:var(--red)}
+  .coupon h2{font-size:26px;letter-spacing:.05em;font-weight:800;text-transform:uppercase;margin-top:4px}
+  .coupon .serial{font-family:"Spline Sans Mono",monospace;font-size:12px;color:#6B7A96;margin-top:3px}
+  .coupon .fx{border-top:2px solid var(--ink);margin-top:14px}
+  .fare{display:grid;grid-template-columns:1fr 52px 92px;gap:8px;padding:7px 0;
+    border-bottom:1px dotted rgba(26,34,51,.3);align-items:baseline}
+  .fare .n{font-size:15px;font-weight:500}
+  .fare .q,.fare .p{font-family:"Spline Sans Mono",monospace;font-size:14px;text-align:right}
+  .fare .q{color:#6B7A96}
+  .fare.held .n{font-weight:700}
+  .fare.held .p{color:var(--red);font-weight:600}
+  .coupon .sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+  .coupon .sum span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#4A5B7C}
+  .coupon .sum b{font-family:"Spline Sans Mono",monospace;font-size:32px;font-weight:600;letter-spacing:-.02em}
+  .stamp{
+    position:absolute;right:18px;top:16px;font-size:13px;font-weight:800;letter-spacing:.18em;
+    padding:5px 8px;transform:rotate(-8deg);border:3px solid;
+  }
+  .stamp.void{color:var(--red);border-color:var(--red)}
+  .stamp.used{color:var(--purple);border-color:var(--purple)}
+  .c1{transform:rotate(-1.4deg)}
+  .c2{transform:rotate(.6deg);margin-top:14px}
+  .c3{transform:rotate(-.4deg);margin-top:6px}
+
+  .bar{
+    position:absolute;left:40px;right:40px;bottom:40px;height:64px;background:var(--red);
+    display:flex;align-items:center;justify-content:space-between;padding:0 22px;
+  }
+  .bar .msg{font-size:16px;font-weight:700;letter-spacing:.02em;color:#FFE9EC}
+  .bar .box{border:2px solid #FFE9EC;padding:9px 16px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+</style>
+</head>
+<body>
+<div class="strip">
+  <div class="mark">BAGIBON</div>
+  <div class="itinerary">
+    <b>Rumah Makan Sederhana</b> · 20.14 <span class="dash">||</span>
+    Nasi Rendang ×2 · Ayam Pop · Sayur Daun Singkong · Es Teh Manis ×3 · Kerupuk
+    <span class="dash">||</span> Service 5% · PB1 10%
+  </div>
+  <div class="tot"><div class="k">Total</div><div class="v"><small>Rp</small> 190.900</div></div>
+</div>
+
+<div class="wallet">
+  <div class="cap">
+    <h1>Dompet kupon · 3 penerima</h1>
+    <div class="note">Satu kupon per orang · sobek saat lunas</div>
+  </div>
+
+  <div class="fan">
+    <article class="coupon c1">
+      <span class="stamp used">TERPAKAI</span>
+      <div class="kind">Kupon bagian · Kelas Andi</div>
+      <h2>Andi</h2>
+      <div class="serial">BGB-0001 · 4 tarif</div>
+      <div class="fx">
+        <div class="fare"><span class="n">Nasi Rendang</span><span class="q">×2</span><span class="p">30.000</span></div>
+        <div class="fare"><span class="n">Ayam Pop</span><span class="q">×1</span><span class="p">12.667</span></div>
+        <div class="fare"><span class="n">Es Teh Manis</span><span class="q">×1</span><span class="p">6.100</span></div>
+        <div class="fare"><span class="n">Service + PB1</span><span class="q"></span><span class="p">13.200</span></div>
+      </div>
+      <div class="sum"><span>Bagian</span><b>61.967</b></div>
+    </article>
+
+    <article class="coupon c2">
+      <span class="stamp used">TERPAKAI</span>
+      <div class="kind">Kupon bagian · Kelas Budi</div>
+      <h2>Budi</h2>
+      <div class="serial">BGB-0002 · 4 tarif</div>
+      <div class="fx">
+        <div class="fare"><span class="n">Nasi Rendang</span><span class="q">×2</span><span class="p">30.000</span></div>
+        <div class="fare"><span class="n">Ayam Pop</span><span class="q">×1</span><span class="p">12.667</span></div>
+        <div class="fare"><span class="n">Es Teh Manis</span><span class="q">×1</span><span class="p">6.100</span></div>
+        <div class="fare"><span class="n">Service + PB1</span><span class="q"></span><span class="p">13.200</span></div>
+      </div>
+      <div class="sum"><span>Bagian</span><b>61.967</b></div>
+    </article>
+
+    <article class="coupon c3">
+      <span class="stamp void">SEBAGIAN</span>
+      <div class="kind">Kupon bagian · Kelas Citra</div>
+      <h2>Citra</h2>
+      <div class="serial">BGB-0003 · 3 tarif</div>
+      <div class="fx">
+        <div class="fare"><span class="n">Nasi Rendang</span><span class="q">×2</span><span class="p">30.000</span></div>
+        <div class="fare"><span class="n">Es Teh Manis</span><span class="q">×1</span><span class="p">6.100</span></div>
+        <div class="fare"><span class="n">Service + PB1</span><span class="q"></span><span class="p">11.666</span></div>
+        <div class="fare held"><span class="n">Kerupuk · diterbangkan</span><span class="q">×1</span><span class="p">5.000</span></div>
+      </div>
+      <div class="sum"><span>Bagian</span><b>61.966</b></div>
+    </article>
+  </div>
+</div>
+
+<div class="bar">
+  <span class="msg">Kerupuk belum dibagi · Rp 5.000 · tidak ada kupon yang cocok</span>
+  <span class="box">Bagikan sekarang</span>
+</div>
+</body>
+</html>

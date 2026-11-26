@@ -11,7 +11,7 @@ cleaner than real life, so treat every figure as a regression baseline, not a pr
 | SC-02 | Time-to-split < 45 s | ~4 s scripted (no human study) | pass, as a lower bound |
 | SC-03 | Upload → rendered result ≤ 8 s at p95, mobile 4G | p50 3.5 s, p95 19.4 s | **fails at p95** |
 | SC-05 | Σ participant totals = grand total | 100% (property test, 1,000 bills) | pass |
-| SC-06 | Lighthouse mobile: Performance / Accessibility ≥ 90 / 100 | 97 / 100 | pass |
+| SC-06 | Lighthouse mobile: Performance / Accessibility ≥ 90 / 100 | 96 / 100 | pass |
 
 SC-01 numbers come from `docs/EVALS.md`. Everything below was measured on the production
 build (`pnpm build` + `pnpm exec next start`), not the dev server.
@@ -33,20 +33,21 @@ Two findings from the prompt iteration recorded in `docs/EVALS.md`:
 
 ## SC-06: Lighthouse mobile
 
-Three runs, scores in order: 98, 96, 97 → median **97**. Accessibility 100 in all three.
+Three runs after the Nota Carbon redesign, scores in order: 98, 96, 96 → median **96**.
+Accessibility 100 in all three.
 
 | Metric | Run 1 | Run 2 | Run 3 |
 | --- | --- | --- | --- |
-| Performance | 98 | 96 | 97 |
+| Performance | 98 | 96 | 96 |
 | Accessibility | 100 | 100 | 100 |
 | FCP | 0.8 s | 0.8 s | 0.8 s |
-| LCP | 1.8 s | 1.9 s | 1.9 s |
-| TBT | 130 ms | 210 ms | 200 ms |
+| LCP | 2.1 s | 2.7 s | 2.7 s |
+| TBT | 110 ms | 110 ms | 100 ms |
 | CLS | 0 | 0 | 0 |
 | Speed Index | 0.8 s | 0.8 s | 0.8 s |
 
-No failing accessibility audits. TBT variance comes from the simulated CPU throttle, not
-from a specific script.
+No failing accessibility audits. The redesign cost about one Performance point against the
+previous 97 median; the cause is LCP on the largest paper panel, not a script or TBT change.
 
 ## SC-03: upload → rendered result
 

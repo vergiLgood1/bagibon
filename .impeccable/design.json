@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T09:00:00Z",
+  "title": "Design System: bagibon",
+  "extensions": {
+    "colorMeta": {
+      "stock": {
+        "role": "neutral",
+        "displayName": "Nota Stock",
+        "canonical": "#f5f0e6",
+        "tonalRamp": ["#0d0b06", "#28251e", "#45423a", "#656158", "#868279", "#a9a59c", "#ccc9c1", "#f2eee7"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#fffdf6",
+        "tonalRamp": ["#0c0b08", "#262521", "#43423d", "#63615b", "#84827c", "#a7a59f", "#cbc9c4", "#f0eee9"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#232323",
+        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#6b6152",
+        "tonalRamp": ["#100a03", "#2b2419", "#494134", "#6a6051", "#8b8172", "#ada495", "#d1c8ba", "#f6ede1"]
+      },
+      "nota": {
+        "role": "primary",
+        "displayName": "Nota Green",
+        "canonical": "#1e4d3b",
+        "tonalRamp": ["#001107", "#042d1f", "#224b3b", "#3e6c59", "#618d7a", "#86b09d", "#add4c2", "#d4f8e7"]
+      },
+      "nota-deep": {
+        "role": "primary",
+        "displayName": "Nota Deep",
+        "canonical": "#143528",
+        "tonalRamp": ["#001008", "#102b20", "#2c493c", "#486a5b", "#6a8b7c", "#8fad9f", "#b4d1c3", "#dbf6e9"]
+      },
+      "nota-mist": {
+        "role": "primary",
+        "displayName": "Nota Mist",
+        "canonical": "#9dc4ac",
+        "tonalRamp": ["#001005", "#0f2c1c", "#2a4a38", "#476b56", "#698c77", "#8dae9a", "#b3d2bf", "#daf7e5"]
+      },
+      "nota-on": {
+        "role": "neutral",
+        "displayName": "Nota On",
+        "canonical": "#eef5f0",
+        "tonalRamp": ["#090c0a", "#222623", "#3e4340", "#5d635f", "#7e8480", "#a1a7a3", "#c5cbc7", "#ebf0ec"]
+      },
+      "carbon": {
+        "role": "primary",
+        "displayName": "Carbon Purple",
+        "canonical": "#4a3a6b",
+        "tonalRamp": ["#0f0322", "#291c42", "#473865", "#66578a", "#8778ab", "#aa9ccd", "#cdc1ef", "#f2e7ff"]
+      },
+      "strike": {
+        "role": "secondary",
+        "displayName": "Strike Red",
+        "canonical": "#ce3b2c",
+        "tonalRamp": ["#330000", "#5c0000", "#860000", "#b21e12", "#d74e3e", "#fa7866", "#ffa28f", "#ffcbb9"]
+      },
+      "strike-soft": {
+        "role": "secondary",
+        "displayName": "Strike Soft",
+        "canonical": "#fbe9e7",
+        "tonalRamp": ["#110908", "#2d2221", "#4b3e3d", "#6c5d5c", "#8d7e7d", "#b0a1a0", "#d3c5c4", "#f8ebea"]
+      },
+      "strike-deep": {
+        "role": "secondary",
+        "displayName": "Strike Deep",
+        "canonical": "#7a1e14",
+        "tonalRamp": ["#280000", "#4d0000", "#742117", "#9c4033", "#c06456", "#e28a7b", "#ffb0a2", "#ffd8ca"]
+      },
+      "pending": {
+        "role": "secondary",
+        "displayName": "Pending Gold",
+        "canonical": "#8a6b00",
+        "tonalRamp": ["#190500", "#372000", "#583d00", "#7b5c00", "#9c7e2d", "#bea25b", "#e1c785", "#ffecb0"]
+      },
+      "pending-soft": {
+        "role": "secondary",
+        "displayName": "Pending Soft",
+        "canonical": "#f6eccd",
+        "tonalRamp": ["#100a00", "#2b2510", "#49422a", "#6a6146", "#8b8268", "#ada58c", "#d1c9b1", "#f6eed8"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#b9ae97",
+        "tonalRamp": ["#100a01", "#2b2414", "#4a412f", "#6a604b", "#8b816d", "#ada490", "#d1c8b6", "#f6eedc"]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "rgba(35, 35, 35, 0.28)",
+        "tonalRamp": ["#0b0b08", "#252521", "#42423e", "#62625c", "#83837d", "#a5a5a0", "#c9c9c5", "#efefea"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Page title on the landing hero and above a ready split." },
+      "title": { "displayName": "Nota Title", "purpose": "Uppercase section heads on every nota sheet." },
+      "body": { "displayName": "Body", "purpose": "Helper copy and field prose." },
+      "label": { "displayName": "Field Label", "purpose": "Small uppercase caption above each field." },
+      "mono-meta": { "displayName": "Mono Meta", "purpose": "Receipt meta, serials, counts and masthead summary." },
+      "figure": { "displayName": "Figure", "purpose": "Grand totals and each participant's struck share." }
+    },
+    "shadows": [
+      { "name": "sheet-edge", "value": "0 1px 2px rgba(35,35,35,0.05)", "purpose": "Near-invisible cast of a nota sheet on the stock ground." },
+      { "name": "slip-edge", "value": "0 1px 2px rgba(35,35,35,0.06)", "purpose": "The same cast on a carbon slip, a touch heavier." },
+      { "name": "field-focus", "value": "0 0 0 2px rgba(30,77,59,0.16)", "purpose": "Green halo on a focused field, paired with a nota-green border." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Default easing for background and border state transitions." },
+      { "name": "fast", "value": "150ms", "purpose": "Duration for hover and selection state changes." },
+      { "name": "spin", "value": "1s linear infinite", "purpose": "Loader rotation while the receipt is being read." },
+      { "name": "pulse", "value": "2s cubic-bezier(0.4, 0, 0.6, 1) infinite", "purpose": "Skeleton shimmer on the extraction loading sheet." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single committing action, e.g. copy the WhatsApp summary. Green fill, square, uppercase.",
+      "html": "<button class=\"ds-btn-primary\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v2\"></path></svg>Salin ringkasan</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;background:#1e4d3b;color:#eef5f0;border:none;border-radius:0;padding:0.7rem 1.1rem;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1);}.ds-btn-primary svg{width:1rem;height:1rem;flex-shrink:0;}.ds-btn-primary:hover{background:#143528;}.ds-btn-primary:focus-visible{outline:2px solid #4a3a6b;outline-offset:2px;}.ds-btn-primary:disabled{opacity:0.5;cursor:not-allowed;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action, e.g. add an item or upload another receipt. Green outline, square.",
+      "html": "<button class=\"ds-btn-ghost\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>Tambah item</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;background:transparent;color:#1e4d3b;border:2px solid #1e4d3b;border-radius:0;padding:0.62rem 1rem;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1);}.ds-btn-ghost svg{width:1rem;height:1rem;flex-shrink:0;}.ds-btn-ghost:hover{background:rgba(30,77,59,0.08);}.ds-btn-ghost:focus-visible{outline:2px solid #4a3a6b;outline-offset:2px;}.ds-btn-ghost:disabled{opacity:0.5;cursor:not-allowed;}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Ruled-paper text field with a small uppercase green caption; never a rounded pill.",
+      "html": "<label class=\"ds-field-wrap\"><span class=\"ds-field-label\">Nama item</span><input class=\"ds-field\" type=\"text\" placeholder=\"Nama item\"></label>",
+      "css": ".ds-field-wrap{display:flex;min-width:0;flex-direction:column;gap:0.25rem;}.ds-field-label{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:0.625rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#1e4d3b;}.ds-field{width:100%;min-width:0;border:1px solid rgba(35,35,35,0.28);background:#fff;color:#232323;padding:0.55rem 0.7rem;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:1rem;border-radius:0;outline:none;}.ds-field::placeholder{color:#6b6152;opacity:1;}.ds-field:focus{border-color:#1e4d3b;box-shadow:0 0 0 2px rgba(30,77,59,0.16);}"
+    },
+    {
+      "name": "Money Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Right-aligned mono field with tabular numerals for every rupiah value and quantity.",
+      "html": "<input class=\"ds-field ds-field-mono\" inputmode=\"numeric\" autocomplete=\"off\" value=\"45.000\">",
+      "css": ".ds-field-mono{border:1px solid rgba(35,35,35,0.28);background:#fff;color:#232323;padding:0.55rem 0.7rem;border-radius:0;outline:none;font-family:\"Spline Sans Mono\",ui-monospace,monospace;font-variant-numeric:tabular-nums;text-align:right;}.ds-field-mono:focus{border-color:#1e4d3b;box-shadow:0 0 0 2px rgba(30,77,59,0.16);}"
+    },
+    {
+      "name": "Assignment Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Per-participant toggle on an item. Selected chips are filled carbon purple.",
+      "html": "<button class=\"ds-chip ds-chip-on\" aria-pressed=\"true\">Dewi</button> <button class=\"ds-chip\" aria-pressed=\"false\">Rangga</button>",
+      "css": ".ds-chip{max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:transparent;color:#232323;border:1px solid #b9ae97;border-radius:0;padding:0.375rem 0.75rem;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:0.75rem;font-weight:500;cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1);}.ds-chip:hover{background:#efe8da;}.ds-chip:focus-visible{outline:2px solid #4a3a6b;outline-offset:2px;}.ds-chip-on{background:#4a3a6b;border-color:#4a3a6b;color:#fffdf6;}.ds-chip-on:hover{background:#4a3a6b;}"
+    },
+    {
+      "name": "Nota Sheet",
+      "kind": "card",
+      "refersTo": "nota-sheet",
+      "description": "The base surface: a near-white paper sheet on the stock ground with a 2px ink rule under its head.",
+      "html": "<section class=\"ds-nota-sheet\"><div class=\"ds-nota-head\"><h2 class=\"ds-nota-title\">Item struk</h2><span class=\"ds-nota-meta\">12 item</span></div></section>",
+      "css": ".ds-nota-sheet{position:relative;background:#fffdf6;border:1px solid rgba(35,35,35,0.16);border-radius:0;box-shadow:0 1px 2px rgba(35,35,35,0.05);padding:1rem;}.ds-nota-head{display:flex;align-items:flex-end;justify-content:space-between;gap:0.75rem;padding-bottom:0.6rem;border-bottom:2px solid #232323;}.ds-nota-title{margin:0;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:1rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#1e4d3b;}.ds-nota-meta{font-family:\"Spline Sans Mono\",ui-monospace,monospace;font-size:0.72rem;line-height:1.4;letter-spacing:0.04em;color:#6b6152;}"
+    },
+    {
+      "name": "Carbon Slip",
+      "kind": "custom",
+      "refersTo": "carbon-slip",
+      "description": "Signature component: a participant's share as a carbon copy, torn down the perforated left edge with the total struck in carbon purple.",
+      "html": "<div class=\"ds-carbon-slip\"><span class=\"ds-slip-tag\">Salinan 01</span><div class=\"ds-slip-row\"><span class=\"ds-slip-name\">Dewi</span><span class=\"ds-slip-total\">Rp 87.500</span></div></div>",
+      "css": ".ds-carbon-slip{position:relative;background:#fbf6ec;border:1px solid rgba(74,58,107,0.3);border-radius:0;box-shadow:0 1px 2px rgba(35,35,35,0.06);padding:0.75rem 0.75rem 0.75rem 1.5rem;}.ds-carbon-slip::before{content:\"\";position:absolute;inset:0 auto 0 0;width:14px;background:radial-gradient(circle at 0 9px,transparent 6px,#f5f0e6 6.5px) 0 0/14px 18px;}.ds-slip-tag{display:block;font-family:\"Spline Sans Mono\",ui-monospace,monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:#4a3a6b;}.ds-slip-row{display:flex;align-items:baseline;justify-content:space-between;gap:0.75rem;margin-top:0.125rem;}.ds-slip-name{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:0.875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#232323;}.ds-slip-total{font-family:\"Spline Sans Mono\",ui-monospace,monospace;font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums;color:#4a3a6b;}"
+    },
+    {
+      "name": "State Stamp",
+      "kind": "custom",
+      "refersTo": "chip-selected",
+      "description": "Signature rubber stamp reporting assignment completeness, rotated minus four degrees, green for complete and red for pending.",
+      "html": "<span class=\"ds-stamp ds-stamp-ok\">Lengkap</span> <span class=\"ds-stamp ds-stamp-hold\">Tertunda</span>",
+      "css": ".ds-stamp{display:inline-block;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:0.68rem;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;padding:0.28rem 0.5rem;border:2px solid currentColor;border-radius:0;transform:rotate(-4deg);}.ds-stamp-ok{color:#1e4d3b;}.ds-stamp-hold{color:#ce3b2c;}"
+    },
+    {
+      "name": "Blocked Banner",
+      "kind": "custom",
+      "refersTo": "chip-unselected",
+      "description": "Strike-red notice that sharing is blocked while items remain unassigned.",
+      "html": "<div class=\"ds-banner\" role=\"status\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path></svg><p>Masih ada item yang belum dibagi.</p></div>",
+      "css": ".ds-banner{display:flex;align-items:flex-start;gap:0.5rem;border:1px solid #ce3b2c;background:#fbe9e7;border-radius:0;padding:0.75rem;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:0.875rem;font-weight:700;color:#7a1e14;}.ds-banner svg{width:1rem;height:1rem;flex-shrink:0;margin-top:0.125rem;}.ds-banner p{margin:0;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Nota Carbon",
+    "overview": "bagibon is an Indonesian nota/kwitansi carbon-copy pad rendered as software: one original bill the payer edits, one carbon slip per participant. The whole surface is receipt stock — a warm off-white paper ground, near-white sheets, ink rules, and a deep green shell that reads like the merchant's own letterhead. It refuses the neutral-grey card stack every expense app ships; there are no rounded corners, no floating cards, and no soft UI.\n\nThe palette is small and functional. Nota green owns the shell and the primary action; carbon purple is reserved for anything the machine computes — totals, figures, and filled assignment cells — so the arithmetic is always visibly struck in one color. Strike red carries one meaning only: blocked or broken. Pending gold carries caution. Nothing else is colored.\n\nDensity is compact and operational. The payer is one person on a phone doing a chore quickly, so the ready state is a single two-column sheet — the original nota on the left, the participants and their carbon copies on the right — with the primary action at the foot. Copy is Indonesian and casual; the system never claims a payment state, only assignment completeness (Lengkap / Tertunda).",
+    "keyCharacteristics": [
+      "Warm stock ground under near-white sheets, edge-defined by hairlines rather than shadow.",
+      "Nota green shell and action; carbon purple for computed figures; strike red for blocked.",
+      "Archivo grotesk for labels and heads; Spline Sans Mono for every ruled numeral.",
+      "Square corners, dashed and ruled separators, no border radius anywhere.",
+      "One signature move: a perforated carbon slip with a -4 degree rubber stamp."
+    ],
+    "rules": [
+      { "name": "The Carbon Rule", "body": "Every figure the app computes is struck in carbon purple (#4a3a6b) and every active assignment cell is filled with it. Nothing else computes in another color.", "section": "colors" },
+      { "name": "The Three-Signal Rule", "body": "Nota green means shell and action, strike red means blocked, pending gold means caution. A fourth functional hue does not exist.", "section": "colors" },
+      { "name": "The AA-By-Stock Rule", "body": "Text over stock or paper must clear WCAG AA. Muted ink and the state tints are darkened until they do; a legible-but-dimmer value is not acceptable.", "section": "colors" },
+      { "name": "The Ruled-Numeral Rule", "body": "Receipt money never uses the grotesk. Every price, total, count, quantity and running figure is a Spline Sans Mono numeral with tabular spacing.", "section": "typography" },
+      { "name": "The Struck-Total Rule", "body": "The top total on any nota is 1.5rem, semibold, carbon purple. Nothing on the sheet out-sizes it, and no total is set in ink.", "section": "typography" },
+      { "name": "The Paper-Not-Card Rule", "body": "Sheets do not float. A surface earns its edge from a hairline and the stock-to-paper tonal shift, never from a lifted or offset shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set every money value, count and running total in Spline Sans Mono with tabular numerals; the grotesk never sets a figure.",
+      "Do strike every computed total in carbon purple (#4a3a6b) and fill every active assignment chip with the same carbon.",
+      "Do keep surfaces flat: a hairline border plus the stock-to-paper shift is the only edge a nota needs.",
+      "Do keep corners square (0 radius) and build structure from 1px hairlines, 2px rules under nota heads, and dashed separators.",
+      "Do mark a blocked share with strike red (#ce3b2c) on a strike-soft (#fbe9e7) field and the rotated stamp; keep the primary action nota green.",
+      "Do honor reduced-motion by dropping the spinner, pulse and transitions."
+    ],
+    "donts": [
+      "Don't introduce a border radius; the world is square-cornered.",
+      "Don't render the primary action in strike red; red belongs to the blocked and error state only.",
+      "Don't lift a sheet with a hard or offset shadow; depth is tonal, not stacked.",
+      "Don't compute a figure in any color other than carbon purple.",
+      "Don't replace the mono ruled numerals with the grotesk.",
+      "Don't add a fourth functional hue beyond green (shell/action), red (blocked) and gold (caution)."
+    ]
+  }
+}
