@@ -38,7 +38,7 @@ Open http://localhost:3000.
 | `pnpm test`      | Unit + property tests                |
 | `pnpm eval`      | Live-model SC-01 eval; writes `docs/EVALS.md` |
 | `pnpm fixtures`  | Regenerate the synthetic fixture set |
-| `pnpm typecheck` | `tsc --noEmit`                       |
+| `pnpm typecheck` | `next typegen` + `tsc --noEmit`    |
 | `pnpm lint`      | ESLint                               |
 
 ## Layout
