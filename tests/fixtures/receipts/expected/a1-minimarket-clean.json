@@ -1,0 +1,39 @@
+{
+  "file": "a1-minimarket-clean.png",
+  "set": "accuracy",
+  "isReceipt": true,
+  "merchant": "TOKO SEMBAKO SEGAR",
+  "items": [
+    {
+      "name": "Beras Premium 5kg",
+      "qty": 1,
+      "totalPrice": 72000
+    },
+    {
+      "name": "Minyak Goreng 2L",
+      "qty": 1,
+      "totalPrice": 38500
+    },
+    {
+      "name": "Telur Ayam 1kg",
+      "qty": 1,
+      "totalPrice": 29000
+    },
+    {
+      "name": "Gula Pasir 1kg",
+      "qty": 2,
+      "totalPrice": 30000
+    },
+    {
+      "name": "Mi Instan (dus)",
+      "qty": 1,
+      "totalPrice": 46000
+    }
+  ],
+  "subtotal": 215500,
+  "tax": null,
+  "serviceCharge": null,
+  "discount": null,
+  "grandTotal": 215500,
+  "note": "clean thermal print, no tax"
+}

@@ -1,0 +1,64 @@
+{
+  "file": "a10-ten-item-groceries.png",
+  "set": "accuracy",
+  "isReceipt": true,
+  "merchant": "PASAR SWALAYAN BERSAMA",
+  "items": [
+    {
+      "name": "Beras Pandan Wangi 5kg",
+      "qty": 1,
+      "totalPrice": 78000
+    },
+    {
+      "name": "Minyak Goreng 2L",
+      "qty": 2,
+      "totalPrice": 76000
+    },
+    {
+      "name": "Gula Pasir 1kg",
+      "qty": 1,
+      "totalPrice": 16000
+    },
+    {
+      "name": "Telur Ayam 1kg",
+      "qty": 1,
+      "totalPrice": 30000
+    },
+    {
+      "name": "Tepung Terigu 1kg",
+      "qty": 1,
+      "totalPrice": 14000
+    },
+    {
+      "name": "Kecap Manis 520ml",
+      "qty": 1,
+      "totalPrice": 24000
+    },
+    {
+      "name": "Sabun Mandi Batang",
+      "qty": 3,
+      "totalPrice": 18000
+    },
+    {
+      "name": "Pasta Gigi 190g",
+      "qty": 1,
+      "totalPrice": 21000
+    },
+    {
+      "name": "Teh Celup 25 kantong",
+      "qty": 1,
+      "totalPrice": 9500
+    },
+    {
+      "name": "Air Mineral 1.5L",
+      "qty": 2,
+      "totalPrice": 12000
+    }
+  ],
+  "subtotal": 298500,
+  "tax": null,
+  "serviceCharge": null,
+  "discount": null,
+  "grandTotal": 298500,
+  "note": "ten-item receipt used for the SC-02 time-to-split run"
+}

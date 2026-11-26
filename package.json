@@ -9,7 +9,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "fixtures": "node tools/make-fixtures.mjs",
+    "eval": "vitest run --config vitest.eval.config.mts"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

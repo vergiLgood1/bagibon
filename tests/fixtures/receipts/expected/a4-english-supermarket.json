@@ -1,0 +1,34 @@
+{
+  "file": "a4-english-supermarket.png",
+  "set": "accuracy",
+  "isReceipt": true,
+  "merchant": "GREENFIELD MART",
+  "items": [
+    {
+      "name": "Organic Milk 1L",
+      "qty": 2,
+      "totalPrice": 70000
+    },
+    {
+      "name": "Whole Wheat Bread",
+      "qty": 1,
+      "totalPrice": 28000
+    },
+    {
+      "name": "Cheddar Cheese 200g",
+      "qty": 1,
+      "totalPrice": 52000
+    },
+    {
+      "name": "Bananas 1kg",
+      "qty": 1,
+      "totalPrice": 15000
+    }
+  ],
+  "subtotal": 165000,
+  "tax": null,
+  "serviceCharge": null,
+  "discount": null,
+  "grandTotal": 165000,
+  "note": "English text, rupiah amounts"
+}

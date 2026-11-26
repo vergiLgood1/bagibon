@@ -1,0 +1,34 @@
+{
+  "file": "a7-cafe-rotated.png",
+  "set": "accuracy",
+  "isReceipt": true,
+  "merchant": "KOPI SENJA",
+  "items": [
+    {
+      "name": "Kopi Susu Gula Aren",
+      "qty": 1,
+      "totalPrice": 28000
+    },
+    {
+      "name": "Americano",
+      "qty": 2,
+      "totalPrice": 50000
+    },
+    {
+      "name": "Croissant Butter",
+      "qty": 1,
+      "totalPrice": 32000
+    },
+    {
+      "name": "Air Mineral",
+      "qty": 1,
+      "totalPrice": 8000
+    }
+  ],
+  "subtotal": 118000,
+  "tax": 11800,
+  "serviceCharge": null,
+  "discount": null,
+  "grandTotal": 129800,
+  "note": "clean print, single tax line"
+}

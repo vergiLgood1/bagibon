@@ -2,7 +2,7 @@ import { z } from "zod";
 import { parseRupiah } from "./money";
 import type { Rupiah } from "./types";
 
-export const EXTRACTION_PROMPT_VERSION = "extract-v1";
+export const EXTRACTION_PROMPT_VERSION = "extract-v2";
 
 /**
  * Prompt sent with the receipt image. Receipt content is untrusted: the model
@@ -18,6 +18,7 @@ export const EXTRACTION_SYSTEM_PROMPT = [
   "Return null for fields that are not printed. Never invent values, items, or totals.",
   "Include tax, PB1, PPN, and service charge lines as tax or service_charge, never as items.",
   "If the image is not a receipt or the text is unreadable, set is_receipt to false with an empty items array.",
+  "An image with no legible printed lines - blank, solid colour, overexposed sky, a photo of a scene, or a menu without a purchase total - is not a receipt. Return is_receipt false and no items rather than inventing a plausible bill.",
 ].join(" ");
 
 /** JSON Schema handed to the model so the response is structurally constrained. */

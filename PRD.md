@@ -304,7 +304,7 @@ Request: `multipart/form-data`, field `image` (Blob), max 2 MB.
     "grandTotal": 49950
   },
   "warnings": ["item_sum_mismatch"],
-  "meta": { "model": "gemini-flash", "promptVersion": "extract-v1", "latencyMs": 3120 }
+  "meta": { "model": "gemini-3.1-flash-lite", "promptVersion": "extract-v2", "latencyMs": 3120 }
 }
 ```
 
@@ -495,7 +495,7 @@ If `itemsTotal > 0`, `w(p) = base(p) / itemsTotal`; otherwise `w(p) = 1 / P`.
 | Risk                                                | Likelihood | Impact | Mitigation                                                              |
 | --------------------------------------------------- | ---------- | ------ | ----------------------------------------------------------------------- |
 | Poor extraction on thermal/blurry receipts          | High       | High   | Strong editor, mismatch warnings, manual path, fixture-driven prompt iteration |
-| Gemini latency spikes                               | Medium     | Medium | 20 s timeout, single retry, progress UI, manual fallback                |
+| Gemini latency spikes                               | Medium     | Medium | 16 s then 10 s attempt, single retry, progress UI, manual fallback     |
 | Model invents or merges items                       | Medium     | High   | Schema constraints, no-merge prompt rule, user verification step        |
 | Proportional rounding disputes                       | Low        | High   | Integer math + largest remainder + invariant tests + published formula  |
 | API cost abuse on a public URL                       | Medium     | Medium | Per-IP and global daily caps, payload cap, no auth-less bulk endpoints  |
@@ -509,6 +509,9 @@ If `itemsTotal > 0`, `w(p) = base(p) / itemsTotal`; otherwise `w(p) = 1 / P`.
 - Whether tax/service/discount rates should be editable as percentages in addition to absolute amounts (MVP: absolute only).
 - Whether partially assigning quantities (2 of 3 beers) is needed (MVP: whole-item assignment only).
 - Analytics provider final choice (Vercel Analytics vs none) — must stay cookieless and receipt-free.
+- **SC-03 p95.** Measured p50 is 3.5 s but p95 is 19.4 s, because a slow first attempt forces the retry and the provider rejects a deadline under 10 s. Decide whether to relax the target, raise the model tier, or buy a lower-latency quota. Details in `docs/METRICS.md`.
+- **Production deploy.** Vercel deployment is out of the current change set; `GEMINI_API_KEY` still needs to be set in the hosting environment.
+- **E2E automation.** The Playwright flow in §4.11 is not automated yet; the same paths were exercised against the production build through Chrome (see `docs/METRICS.md`).
 
 ### 5.4 Resolved Decisions
 
@@ -518,3 +521,6 @@ If `itemsTotal > 0`, `w(p) = base(p) / itemsTotal`; otherwise `w(p) = 1 / P`.
 - **Multi-item participants order.** Largest-remainder leftovers go to participants in list order, so the split is deterministic for a given participant order.
 - **Session restore scope.** The stored payload holds the edited receipt, participants, and assignments, never the image. A `savedAt` up to one minute in the future is still accepted, because tab clocks disagree.
 - **Summary header.** The share text opens with `bagibon — Bagi Bon`, since the recap is user-facing Indonesian copy pasted into a group chat. An earlier draft of US-06 showed `Split Bill`.
+- **Fixture sourcing.** The SC-01 set ships as synthetic printed receipts with exact ground truth, rendered by `tools/make-fixtures.mjs`. Real photographs can be dropped into `tests/fixtures/receipts/` later with a matching `expected/*.json`, without changing the harness.
+- **Blank images.** Prompt `extract-v2` treats an image with no legible printed lines as not a receipt. Under `v1`, one near-empty photo produced a hallucinated 10-item bill; the eval now rejects all 10 non-receipt fixtures.
+- **Shared Gemini call.** The request config, retry loop, and error classification live in `src/lib/gemini.ts`; both the route handler and the eval import them, so the eval cannot drift from production behavior.

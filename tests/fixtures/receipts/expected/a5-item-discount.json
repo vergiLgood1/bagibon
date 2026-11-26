@@ -1,0 +1,29 @@
+{
+  "file": "a5-item-discount.png",
+  "set": "accuracy",
+  "isReceipt": true,
+  "merchant": "MINIMARKET SEGAR",
+  "items": [
+    {
+      "name": "Susu UHT 1L",
+      "qty": 2,
+      "totalPrice": 40000
+    },
+    {
+      "name": "Beras Premium 5kg",
+      "qty": 1,
+      "totalPrice": 72000
+    },
+    {
+      "name": "Telur Ayam 1kg",
+      "qty": 1,
+      "totalPrice": 29000
+    }
+  ],
+  "subtotal": 141000,
+  "tax": null,
+  "serviceCharge": null,
+  "discount": null,
+  "grandTotal": 141000,
+  "note": "line-level discount folded into the line total"
+}

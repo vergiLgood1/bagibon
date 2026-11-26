@@ -2,7 +2,7 @@
 
 Photograph a receipt, correct what the AI misread, and share a fair split on WhatsApp. No account required.
 
-See [PRD.md](PRD.md) for the product spec and [docs/CLEAN_CODE.md](docs/CLEAN_CODE.md) for coding rules.
+See [PRD.md](PRD.md) for the product spec, [docs/CLEAN_CODE.md](docs/CLEAN_CODE.md) for coding rules, [docs/EVALS.md](docs/EVALS.md) for the last extraction eval, and [docs/METRICS.md](docs/METRICS.md) for latency, Lighthouse, and security-header measurements.
 
 ## Stack
 
@@ -10,9 +10,11 @@ See [PRD.md](PRD.md) for the product spec and [docs/CLEAN_CODE.md](docs/CLEAN_CO
 - Tailwind CSS 4
 - Gemini Flash via `@google/genai`, structured JSON output
 - Zod for input/output validation
-- Vitest for unit and property tests
+- Vitest for unit and property tests, plus a separate live-model eval
 
 `GEMINI_MODEL` selects the model (default `gemini-3.1-flash-lite`). Extraction runs at `thinkingBudget: 0` and retries once on a transient provider error, without switching providers.
+
+Security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, and HSTS in production) are set in `next.config.ts`, so the policy ships with the code rather than the host.
 
 ## Setup
 
@@ -34,6 +36,8 @@ Open http://localhost:3000.
 | `pnpm dev`       | Dev server                           |
 | `pnpm build`     | Production build                     |
 | `pnpm test`      | Unit + property tests                |
+| `pnpm eval`      | Live-model SC-01 eval; writes `docs/EVALS.md` |
+| `pnpm fixtures`  | Regenerate the synthetic fixture set |
 | `pnpm typecheck` | `tsc --noEmit`                       |
 | `pnpm lint`      | ESLint                               |
 
@@ -64,12 +68,22 @@ src/
     split.ts               proportional split engine (integer rupiah, exact totals)
     summary.ts             recap model and WhatsApp text export
     extraction.ts          model prompt, JSON schema, output normalization
+    gemini.ts              Gemini client, retry loop, error classification
     api-client.ts          typed /api/extract client
     compress-image.ts      client-side downscale and re-encode
     rate-limit.ts          per-IP and global extraction caps
     messages.ts            user-facing copy
 tests/
-  *.test.ts                unit and property tests; ignored by git, run with pnpm test
+  *.test.ts                unit and property tests
+  eval/extraction.eval.ts  live-model SC-01 eval (pnpm eval)
+  fixtures/receipts/       synthetic fixtures plus expected/*.json ground truth
+tools/
+  make-fixtures.mjs        regenerates the fixture set (pnpm fixtures)
+docs/
+  EVALS.md                 last eval run: scores, misses, latency, tokens
+  METRICS.md               SC-02/03/06 measurements and security-header check
+  CLEAN_CODE.md            coding rules
+.github/workflows/ci.yml   typecheck, lint, tests, build, secret scan
 ```
 
 ## Split model
@@ -127,8 +141,21 @@ State is saved to `localStorage` under `bagibon.session.v1` while a receipt is b
 - The payload is schema-checked with Zod, then checked for dangling references. Anything malformed, expired, or inconsistent is dropped silently.
 - Starting a new extraction or pressing *Unggah struk lain* clears the stored session, so a refresh mid-extraction never resurrects a receipt you already replaced.
 
+## Evaluation
+
+`pnpm eval` runs the live model against the fixture set in `tests/fixtures/receipts/` and writes `docs/EVALS.md`.
+
+- The set has 9 receipts (clean, blurry, rotated, thermal low-contrast, English, item-level discount, handwritten), 10 non-receipt images that must be rejected, and 1 prompt-injection receipt that must still extract normally.
+- Fields are scored per receipt: item names (fuzzy), quantities, line totals, and subtotal, tax, service charge, discount, and grand total. Exact numeric match or a normalized name match counts.
+- Gates: ≥ 90% field accuracy, ≥ 90% non-receipt rejection, and injection ignored. A failing gate fails the command.
+- Fixtures are synthetic printed receipts, not photographs. Drop real photos into `tests/fixtures/receipts/` with a matching `expected/<name>.json` and rerun to widen the set.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request: install, a grep-based provider-secret scan over tracked files, typecheck, lint, unit tests, and a production build. The live eval is intentionally excluded, since CI has no API key.
+
 ## Status
 
-Done: domain layer, split engine, extract API, upload and compression, extraction error handling with manual fallback, receipt editor with live totals, sample receipts, participants, item assignment, proportional split wired into the UI, WhatsApp summary with clipboard export and manual-copy fallback, session restore from `localStorage`.
+Done: domain layer, split engine, extract API, upload and compression, extraction error handling with manual fallback, receipt editor with live totals, sample receipts, participants, item assignment, proportional split wired into the UI, WhatsApp summary with clipboard export and manual-copy fallback, session restore from `localStorage`, security headers, synthetic fixture set plus live eval, CI.
 
-Next: receipt thumbnail zoom, share-sheet target, `docs/EVALS.md` fixture run.
+Next: receipt thumbnail zoom, share-sheet target, real-photo fixtures, SC-03 p95 close-out (provider tail latency, see `docs/METRICS.md`), Vercel deploy (env `GEMINI_API_KEY`).

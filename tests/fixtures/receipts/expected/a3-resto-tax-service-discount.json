@@ -1,0 +1,34 @@
+{
+  "file": "a3-resto-tax-service-discount.png",
+  "set": "accuracy",
+  "isReceipt": true,
+  "merchant": "RUMAH MAKAN PADANG SEDERHANA",
+  "items": [
+    {
+      "name": "Nasi Rendang",
+      "qty": 2,
+      "totalPrice": 90000
+    },
+    {
+      "name": "Ayam Pop",
+      "qty": 1,
+      "totalPrice": 38000
+    },
+    {
+      "name": "Sayur Daun Singkong",
+      "qty": 1,
+      "totalPrice": 15000
+    },
+    {
+      "name": "Es Teh Manis",
+      "qty": 3,
+      "totalPrice": 18000
+    }
+  ],
+  "subtotal": 161000,
+  "tax": 16100,
+  "serviceCharge": 8050,
+  "discount": 32200,
+  "grandTotal": 152950,
+  "note": "tax + service + discount"
+}
